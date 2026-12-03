@@ -25,19 +25,19 @@ repo 的 `docs/specs/*-unitN-*` 與 `docs/user-stories/ziwei-unitN-*` 用的是 
 
 ## 對照表
 
-> **2026-12-03 遠端分支快照（Asia/Taipei）**：起始版／完成版為當時各 `cp-NN-start`／`cp-NN-done` 分支的實際 tip，並非保證錄製時仍不變；錄前先 `git fetch origin` 重新核對。cp-02-done（`f713330`）與 cp-03-start／done（`bb957ac`）已不同，是否同步待確認。cp-05-start（`ee36d00`）截至 2026-11-25 已知不是 cp-05-done（`6db3168`）的祖先；cp-06～cp-09 的繼承與提供品差異、修鏈及修復後測試與型別檢查仍待確認。本表只記錄分支 tip，不表示上述問題已解決。
+> **2026-12-03 遠端分支快照（Asia/Taipei，修鏈後）**：起始版／完成版為各 `cp-NN-start`／`cp-NN-done` 分支的實際 tip，並非保證錄製時仍不變；錄前先 `git fetch origin` 重新核對。當日以 `-s ours` merge 補上 cp-02、cp-05～cp-09 的祖先鏈（全程 fast-forward、未改寫歷史，各分支檔案樹與修鏈前完全相同、只有 SHA 不同）；修鏈後 cp-01～cp-09 皆符合 `start ⊂ done`，且除 cp-02→cp-03 外皆符合 `done ⊂ 下一個 start`，cp-09-start 等於 cp-08-done。各修復分支已跑型別檢查與測試皆通過（cp-05-start 267、cp-05-done 340、cp-06-done 441、cp-07-done 644、cp-08/09-done 680 個測試；僅為 repo 內測試，不代表實際 Supabase 或付款驗收已通過）。**仍待確認**：① cp-02-done 含 `/dev-tamper` 示範頁（3 個檔案），cp-03 維持現狀不含，故 cp-02-done 不是 cp-03-start 的祖先（已決定維持）；② cp-04-done 的 `scripts/course-recording-reset.*`（PR #140）只在 cp-04-done，cp-05 起不帶；③ `lib/payments/checkout-env.test.ts` 在 cp-04-done 有、cp-05-start／done 沒有、cp-06 起又出現，原因未查。
 
 | cp | 課程單元 | repo 單元 | 起始版（`cp-NN-start`） | 完成版（`cp-NN-done`） | 舊 SHA（legacy tag）起始 → 完成 | 完成版對應的合併（舊鏈） |
 | --- | --- | --- | --- | --- | --- | --- |
 | cp-01 | 1 共用起點 | unit1＋unit2 | `df400d3` | `9e8cb86` | `df400d3` → `eca1478` | unit2 #24 之後的 `chore: enable commercial preview on production builds` |
-| cp-02 | 2 會員／資料／權限 | unit3 | `9e8cb86` | `f713330` | `eca1478` → `141bc26` | `feat(grant-access): enhance grant access functionality and tests` |
+| cp-02 | 2 會員／資料／權限 | unit3 | `9e8cb86` | `5af802f` | `eca1478` → `141bc26` | `feat(grant-access): enhance grant access functionality and tests` |
 | cp-03 | 3 收費模式與方案規格 | （無） | `bb957ac` | `bb957ac` | `141bc26` → `141bc26` | 舊鏈沿用 cp-02 完成版，只多講方案卡與付款交棒表 |
 | cp-04 | 4 訂單／付款／Webhook | unit4 | `37b196b` | `47b0fd5` | `141bc26` → `11e1622` | #50 unit4 US-023 |
-| cp-05 | 5 點數制 | unit5 | `ee36d00` | `6db3168` | `11e1622` → `85f56da` | #65 剩 1 點解鎖修正 |
-| cp-06 | 6 訂閱制 | unit6 | `8c7333e` | `b6fff4a` | `85f56da` → `7028644` | #79 訂閱 reset SQL（A/B/C/D 固定 UUID） |
-| cp-07 | 7 付款後交付與最小營運 | unit7 | `60c66e8` | `f107fa1` | `7028644` → `cd7d5b1` | #93 頁首帳號連首頁 |
-| cp-08 | 8 成功／失敗驗測與處置 | unit8 | `c3acc98` | `5c01f9f` | `cd7d5b1` → `5883f8d` | #98 單元 8 驗測 playbook |
-| cp-09 | 9 商業模式演練與缺口 | （無） | `5c01f9f` | `ddca96d` | `5883f8d` → `a77b641` | #99 cp 對照表、Rescue Kit 與單元 9 素材 |
+| cp-05 | 5 點數制 | unit5 | `02e5053` | `5dbad73` | `11e1622` → `85f56da` | #65 剩 1 點解鎖修正 |
+| cp-06 | 6 訂閱制 | unit6 | `8174e5c` | `ebd88e2` | `85f56da` → `7028644` | #79 訂閱 reset SQL（A/B/C/D 固定 UUID） |
+| cp-07 | 7 付款後交付與最小營運 | unit7 | `909bf5b` | `730f017` | `7028644` → `cd7d5b1` | #93 頁首帳號連首頁 |
+| cp-08 | 8 成功／失敗驗測與處置 | unit8 | `7ef6279` | `eebf724` | `cd7d5b1` → `5883f8d` | #98 單元 8 驗測 playbook |
+| cp-09 | 9 商業模式演練與缺口 | （無） | `eebf724` | `9ca22ae` | `5883f8d` → `a77b641` | #99 cp 對照表、Rescue Kit 與單元 9 素材 |
 
 > **歷史說明（2026-10-30 `service_role` backport）**：當時採 fast-forward 合併各 grant PR；後續分支已有更新，現行 tip 以上表 2026-12-03 快照為準。合併方式見〈2026-10-30 service_role grants〉。`cp-01-start` 仍為 `df400d3`（該 tip 尚無 migrations，未加 grant）。
 
