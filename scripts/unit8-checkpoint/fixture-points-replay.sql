@@ -18,7 +18,7 @@ delete from public.orders where merchant_trade_no = 'TESTU8PTS0001';
 
 -- 2. 建 pending 點數包訂單（刻意不寫 point_transactions）
 insert into public.orders (user_id, plan_id, merchant_trade_no, amount, currency, status)
-values ('fc5f35a3-8e99-416b-a422-cb645feb0031', 'points_pack_5', 'TESTU8PTS0001', 49, 'TWD', 'pending');
+values ('<USER uuid>', 'points_pack_5', 'TESTU8PTS0001', 49, 'TWD', 'pending');
 commit;
 
 -- 3. 檢查點：送 payload 前後各跑一次本段比對

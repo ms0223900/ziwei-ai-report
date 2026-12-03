@@ -9,25 +9,25 @@ select set_config('request.jwt.claims', '{"role":"service_role"}', true);
 
 -- 1. 清掉訂閱與單點解鎖：依外鍵順序（事件 → 訂閱 → 解鎖）
 delete from public.subscription_events
-where user_id = 'fc5f35a3-8e99-416b-a422-cb645feb0031';
+where user_id = '<USER uuid>';
 delete from public.subscriptions
-where user_id = 'fc5f35a3-8e99-416b-a422-cb645feb0031';
+where user_id = '<USER uuid>';
 delete from public.report_unlocks
-where user_id = 'fc5f35a3-8e99-416b-a422-cb645feb0031';
+where user_id = '<USER uuid>';
 
 -- 2. 初始化：0 點、未解鎖、無訂閱（Checkpoint 準備初始狀態，不是「修好案例」）
 update public.profiles
 set points_balance = 0,
     access_status = 'locked',
     subscription_status = 'none'
-where user_id = 'fc5f35a3-8e99-416b-a422-cb645feb0031';
+where user_id = '<USER uuid>';
 
 -- 3. 建一份報告 R（欄位同 reset-checkpoint.sql 的 C）
 insert into public.reports (
   user_id, nickname, birth_date, time_unknown, focus, basic_json, advanced_json, generation_status
 )
 values (
-  'fc5f35a3-8e99-416b-a422-cb645feb0031', '單元8D', '1993-07-12', true, '工作',
+  '<USER uuid>', '單元8D', '1993-07-12', true, '工作',
   jsonb_build_object('nickname', '單元8D', 'birth_date', '1993-07-12', 'focus', '工作',
                      'overall', '測試原局總覽', 'work', '測試官祿', 'relationship', '測試夫妻', 'action', '測試行動'),
   jsonb_build_object('rationale', '測試析理', 'path_compare', jsonb_build_object('path_a', '甲', 'path_b', '乙', 'note', '註'),
@@ -46,6 +46,6 @@ select r.id as report_id,
        (select count(*) from public.report_unlocks u where u.report_id = r.id) as report_unlocks
 from public.reports r
 join public.profiles p on p.user_id = r.user_id
-where r.user_id = 'fc5f35a3-8e99-416b-a422-cb645feb0031'
+where r.user_id = '<USER uuid>'
 order by r.created_at desc
 limit 1;

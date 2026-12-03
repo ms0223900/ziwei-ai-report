@@ -7,7 +7,7 @@ const dir = dirname(fileURLToPath(import.meta.url));
 const raw = (name: string) => readFileSync(join(dir, name), "utf8");
 const read = (name: string) => raw(name).replace(/--[^\n]*/g, " ");
 
-const D = "fc5f35a3-8e99-416b-a422-cb645feb0031";
+const D = "<USER uuid>";
 const FIXTURES = [
   "fixture-lifetime-pending.sql",
   "fixture-points-zero.sql",

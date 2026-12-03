@@ -13,7 +13,7 @@ insert into public.orders (
   user_id, plan_id, merchant_trade_no, amount, currency, status, trade_no, payment_date
 )
 values (
-  'fc5f35a3-8e99-416b-a422-cb645feb0031', 'points_pack_5', 'TESTU8NTF0001', 49, 'TWD', 'paid', 'TESTU8TRADE0001', now()
+  '<USER uuid>', 'points_pack_5', 'TESTU8NTF0001', 49, 'TWD', 'paid', 'TESTU8TRADE0001', now()
 )
 on conflict (merchant_trade_no) do nothing;
 

@@ -18,12 +18,12 @@ delete from public.orders where merchant_trade_no = 'TESTU8LIFE0001';
 -- 2. 初始化：D 回到未解鎖（U8-L-S 之後重跑本檔即可還原）
 update public.profiles
 set access_status = 'locked'
-where user_id = 'fc5f35a3-8e99-416b-a422-cb645feb0031';
+where user_id = '<USER uuid>';
 
 -- 3. 建 pending 單（無 trade_no）與 order_pending 通知，key 與 checkout route 相同
 with created as (
   insert into public.orders (user_id, plan_id, merchant_trade_no, amount, currency, status)
-  values ('fc5f35a3-8e99-416b-a422-cb645feb0031', 'unlock_report_lifetime', 'TESTU8LIFE0001', 99, 'TWD', 'pending')
+  values ('<USER uuid>', 'unlock_report_lifetime', 'TESTU8LIFE0001', 99, 'TWD', 'pending')
   returning id, user_id
 )
 insert into public.notifications (user_id, type, source_type, source_id, idempotency_key)
