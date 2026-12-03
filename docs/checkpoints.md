@@ -6,7 +6,7 @@
 ## 名詞
 
 - **cp（checkpoint）**：課堂上可以切換、可以恢復的程式狀態。
-- **起始版**：學員跟做的起點，等於上一個 cp 的完成版。
+- **起始版**：學員跟做的起點；不一定等於上一個 cp 的完成版，請以下方對照表與分支實際內容為準。
 - **完成版**：該單元做完的樣子。
 - 新 SHA **不在 `main` 的 first-parent 線上**，請用 `cp-NN-start`／`cp-NN-done` 分支切換（`git switch cp-04-done`）。舊 SHA 仍是 `main` 上的 commit，直接 `git checkout <舊 SHA>` 也看得到（用途見〈2026-10 重切〉）。
 
@@ -25,19 +25,21 @@ repo 的 `docs/specs/*-unitN-*` 與 `docs/user-stories/ziwei-unitN-*` 用的是 
 
 ## 對照表
 
+> **2026-12-03 遠端分支快照（Asia/Taipei）**：起始版／完成版為當時各 `cp-NN-start`／`cp-NN-done` 分支的實際 tip，並非保證錄製時仍不變；錄前先 `git fetch origin` 重新核對。cp-02-done（`f713330`）與 cp-03-start／done（`bb957ac`）已不同，是否同步待確認。cp-05-start（`ee36d00`）截至 2026-11-25 已知不是 cp-05-done（`6db3168`）的祖先；cp-06～cp-09 的繼承與提供品差異、修鏈及修復後測試與型別檢查仍待確認。本表只記錄分支 tip，不表示上述問題已解決。
+
 | cp | 課程單元 | repo 單元 | 起始版（`cp-NN-start`） | 完成版（`cp-NN-done`） | 舊 SHA（legacy tag）起始 → 完成 | 完成版對應的合併（舊鏈） |
 | --- | --- | --- | --- | --- | --- | --- |
 | cp-01 | 1 共用起點 | unit1＋unit2 | `df400d3` | `9e8cb86` | `df400d3` → `eca1478` | unit2 #24 之後的 `chore: enable commercial preview on production builds` |
-| cp-02 | 2 會員／資料／權限 | unit3 | `9e8cb86` | `bb957ac` | `eca1478` → `141bc26` | `feat(grant-access): enhance grant access functionality and tests` |
-| cp-03 | 3 收費模式與方案規格 | （無） | `bb957ac` | `bb957ac` | `141bc26` → `141bc26` | 沿用 cp-02 完成版，只多講方案卡與付款交棒表 |
-| cp-04 | 4 訂單／付款／Webhook | unit4 | `37b196b` | `3c4813c` | `141bc26` → `11e1622` | #50 unit4 US-023 |
-| cp-05 | 5 點數制 | unit5 | `a51dabe` | `6db3168` | `11e1622` → `85f56da` | #65 剩 1 點解鎖修正 |
+| cp-02 | 2 會員／資料／權限 | unit3 | `9e8cb86` | `f713330` | `eca1478` → `141bc26` | `feat(grant-access): enhance grant access functionality and tests` |
+| cp-03 | 3 收費模式與方案規格 | （無） | `bb957ac` | `bb957ac` | `141bc26` → `141bc26` | 舊鏈沿用 cp-02 完成版，只多講方案卡與付款交棒表 |
+| cp-04 | 4 訂單／付款／Webhook | unit4 | `37b196b` | `47b0fd5` | `141bc26` → `11e1622` | #50 unit4 US-023 |
+| cp-05 | 5 點數制 | unit5 | `ee36d00` | `6db3168` | `11e1622` → `85f56da` | #65 剩 1 點解鎖修正 |
 | cp-06 | 6 訂閱制 | unit6 | `8c7333e` | `b6fff4a` | `85f56da` → `7028644` | #79 訂閱 reset SQL（A/B/C/D 固定 UUID） |
 | cp-07 | 7 付款後交付與最小營運 | unit7 | `60c66e8` | `f107fa1` | `7028644` → `cd7d5b1` | #93 頁首帳號連首頁 |
 | cp-08 | 8 成功／失敗驗測與處置 | unit8 | `c3acc98` | `5c01f9f` | `cd7d5b1` → `5883f8d` | #98 單元 8 驗測 playbook |
-| cp-09 | 9 商業模式演練與缺口 | （無） | `5c01f9f` | `7a551c8` | `5883f8d` → `a77b641` | #99 cp 對照表、Rescue Kit 與單元 9 素材 |
+| cp-09 | 9 商業模式演練與缺口 | （無） | `5c01f9f` | `ddca96d` | `5883f8d` → `a77b641` | #99 cp 對照表、Rescue Kit 與單元 9 素材 |
 
-> **SHA 注意（2026-10-30 `service_role` backport）**：上表「起始版／完成版」欄位是各 cp 分支在 **fast-forward 合併** service-role grants PR 後的預期 tip（PR head）。若改用 squash 或 merge commit，tip SHA 會變，必須再更新本表。合併方式見〈2026-10-30 service_role grants〉。`cp-01-start` 仍為 `df400d3`（該 tip 尚無 migrations，未加 grant）。
+> **歷史說明（2026-10-30 `service_role` backport）**：當時採 fast-forward 合併各 grant PR；後續分支已有更新，現行 tip 以上表 2026-12-03 快照為準。合併方式見〈2026-10-30 service_role grants〉。`cp-01-start` 仍為 `df400d3`（該 tip 尚無 migrations，未加 grant）。
 
 ### 切點判斷
 
@@ -69,11 +71,13 @@ repo 的 `docs/specs/*-unitN-*` 與 `docs/user-stories/ziwei-unitN-*` 用的是 
 
 ## 2026-11 US 檔案包與測試通知小工具
 
+> 以下為當時的變更紀錄；分支 tip 與繼承關係可能已變更，現況及待確認事項以上方 2026-12-03 快照為準。
+
 **US 檔案包（cp-04～cp-08）**：`cp-04-start`～`cp-08-start` 各比上一個 cp 的完成版多一個 commit（cp-04-start、cp-06-start 因補入提供品，各再多兩個 commit：補入與 README 標註；cp-07-start 分兩次補入，7-1、7-2 各兩個 commit，另有 PR #137 的 merge commit），內容是該單元規格（`docs/specs/*-unitN-*`）與**乾淨版** User Story（`docs/user-stories/ziwei-unitN-*/`：README 與各 US，驗收條件全未勾、不含驗收說明與完成狀態註記；`howto-*` 與重構計畫不放入，由對應 US 交付）。學員用這包搭配 AI 依序實作。單元 4 只放課程範圍內的 US-001～017、020、023，並在 README 註明；其餘單元放入該單元全部 US。**單元 4、單元 6、單元 7、單元 8 另有「提供品」**：US-001（`.env.example` 金流槽位與機密守門測試）、US-005（記憶體 fake 的 `orders`）、US-006／007（`lib/ecpay/check-mac.ts` 與測試）的成果已放在 cp-04-start，學員從 US-004 起做；`constants.ts`／`errors.ts` 的錯誤字串屬 US-011，由學員實作。這是「起始版 = 上一個 cp 完成版」的例外；**單元 6 的提供品**（2026-11-19 補入 cp-06-start，兩個 commit：補入與 README 標註）：US-001～007（方案表第三筆與 `.env.example` 的 `ECPAY_PERIOD_RETURN_URL`、訂閱表與 RPC 遷移、記憶體 fake 的訂閱表與內建 RPC、proxy 排除整段 `api/payments/ecpay/`）與 US-020～021（`scripts/ecpay-subscription-payload.mjs`），學員從 US-008 起做；US-016～019 本課略過；`howto-monthly-subscription.md` 與 `scripts/subscription-checkpoint/` 不放入 start，由講師在 cp-06-done 示範；**單元 7 的提供品**（2026-11-22 第一次補入 cp-07-start，兩個 commit：補入與 README 標註，PR #137）：US-001～012（notifications 與 admin_actions 遷移含 `service_role` grant、記憶體 fake 的兩張表、`lib/notifications/` 通知寫入 helper、`ClientBackURL` 帶訂單 id 與 `order_pending`、`lib/payments/mark-order-failed.ts`、兩支 Webhook 的 failed 終態與短路，Webhook route 只含到 US-012）與 US-015～017（單點解鎖與取消 Checkpoint 的通知），學員 7-1 從 US-013 與 US-018 起做；US-020、023 的畫面由講師在 cp-07-done 示範；7-2 用的 US-024～025（補償 API、處置原因推導、`ADMIN_USER_IDS` 白名單）於同日第二次補入（兩個 commit：補入與 README 標註），學員 7-2 做 US-026（管理者查詢頁）；`howto-post-payment-delivery.md` 與 `scripts/post-payment-checkpoint/` 不放入 start。補入後 cp-07-done、cp-08-start、cp-08-done、cp-09-done 同樣以 `-s ours` merge 依序接上，cp-09-start 指向新的 cp-08-done。PR #137 以 merge commit 合併，使 cp-07-start（`94fe496`）一度不是 cp-07-done 的祖先；第二次補入時一併修好，並改用直接 fast-forward 推送 cp-07-start，不再產生 merge commit（上表為修鏈後的 tip）。單元 6 補入後 cp-06-done 以 `-s ours` merge 接上新的 cp-06-start，cp-07-start 起每個 cp 也以同樣方式 merge 上一個完成版，樹與補入前完全相同、只有 SHA 不同，全程 fast-forward。**單元 8 的提供品**（2026-11-24 補入 cp-08-start，三個 commit：補入、帳號建置、README 標註；cp-08-start 與下面的 done、cp-09 都已直接推上遠端）：單元 8 全部 US 當提供品，學員以看課程影片與驗收為主。放入 13 列**學員版**驗測矩陣（取自實跑結果寫入前的版本：前 10 欄預填、後三欄與「選定模式紀錄」空白）、`docs/unit8/disposition-cards.md`、`scripts/unit8-checkpoint/` 的四支 fixture、`probe.mjs` 與測試，以及新增的 `create-checkpoint-users.sql`、`setup-accounts.md`（在學員自己的專案建出 `checkpoint.a～d` 與 ADMIN 登入帳號）；`howto-verification-matrix.md`、單元 8 playbook 與 `docs/unit8/live-acceptance-2026-10-07.md`（含答案）不放入。補入後 cp-08-done 以 `-s ours` merge 接上新的 cp-08-start，再 cherry-pick 帳號建置那個 commit（done 的樹只多這幾個檔案，矩陣仍是已填結果的版本），cp-09-start 指向新的 cp-08-done，cp-09-done 同樣以 `-s ours` 接上並 cherry-pick 該 commit。cp-09-start 仍等於 cp-08-done。cp-01～cp-03 的起始版尚未補自己單元的 US 檔案包。
 
 **測試通知小工具**：`scripts/ecpay-notify-payload.mjs` 與其測試（PR #125）補進 cp-04-done，並以 backport 合併（PR #126～#130）補進 cp-05～cp-09，檔名與 cp-06 起的 `ecpay-subscription-payload.*` 不同，無衝突。
 
-**鏈的接法**：為了讓每個 `cp-NN-start` 仍是 `cp-NN-done` 的祖先，各 cp 完成版是原完成版與該 cp 起始版的 merge commit，tree 與原完成版（含小工具者為 backport 版）相同；`cp-(N+1)-start` 以上一個完成版為父。全程 fast-forward，沒有改寫歷史。
+**當時的鏈接法（現況見上方待確認事項）**：為了讓每個 `cp-NN-start` 仍是 `cp-NN-done` 的祖先，各 cp 完成版是原完成版與該 cp 起始版的 merge commit，tree 與原完成版（含小工具者為 backport 版）相同；`cp-(N+1)-start` 以上一個完成版為父。全程 fast-forward，沒有改寫歷史。
 
 ## 每個 cp 需要的資料庫狀態
 
@@ -106,7 +110,7 @@ repo 的 `docs/specs/*-unitN-*` 與 `docs/user-stories/ziwei-unitN-*` 用的是 
    git push origin cp-04-done
    ```
 2. 若改用 GitHub UI 的 squash／create a merge commit，合併後 tip ≠ 上表 SHA，請再開 PR 把本檔改成實際 tip。
-3. 本檔目前寫的是 **PR head SHA**（FF 後即為分支 tip）。合併完成後可用 `git rev-parse --short=7 origin/cp-NN-done` 核對。
+3. 當時表格記錄 **PR head SHA**（FF 後即為分支 tip）；目前表格是 2026-12-03 快照。可用 `git rev-parse --short=7 origin/cp-NN-done` 核對當前 tip。
 
 ## 每個 cp 的驗收入口與還原工具
 
