@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>學員專案設定與驗測導覽</title><style>
+:root{color-scheme:light dark;--text:#252626;--muted:#555d62;--bg:#fff;--soft:#f5f8fa;--line:#d7e0e5;--blue:#075b99;--quote:#eaf3f9;--head:#edf3f6;--code:#f0f3f4}
+@media(prefers-color-scheme:dark){:root{--text:#ebeff0;--muted:#c1c9cd;--bg:#191d20;--soft:#22292d;--line:#46545b;--blue:#9ccffc;--quote:#233743;--head:#2c383e;--code:#293237}}
+*{box-sizing:border-box}html{background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,BlinkMacSystemFont,'Noto Sans TC','Noto Sans CJK TC',sans-serif;font-size:16px;line-height:1.65}body{margin:0}header{border-bottom:1px solid var(--line);background:var(--soft)}.bar{max-width:1060px;margin:auto;padding:18px 32px;display:flex;align-items:center;justify-content:space-between;gap:16px;font-size:14px;color:var(--muted)}.brand{font-weight:700;color:var(--text);text-decoration:none}.bar a:focus-visible,a:focus-visible,.table-scroll:focus-visible{outline:3px solid var(--blue);outline-offset:3px}main{max-width:1060px;margin:auto;padding:44px 32px 80px}article{max-width:100%}h1{font-size:clamp(1.9rem,3.7vw,2.55rem);line-height:1.25;letter-spacing:-.025em;margin:0 0 26px}h2{font-size:1.45rem;line-height:1.35;margin:48px 0 14px;padding-bottom:9px;border-bottom:1px solid var(--line)}h3{font-size:1.15rem;line-height:1.4;margin:30px 0 10px}h4{font-size:1rem;margin:24px 0 8px}p,li{overflow-wrap:anywhere}p{margin:12px 0}a{color:var(--blue);text-decoration-thickness:1px;text-underline-offset:3px}a:hover{text-decoration-thickness:2px}ul,ol{padding-left:1.6em;margin:10px 0 16px}li{margin:6px 0}blockquote{margin:16px 0;padding:12px 18px;border-left:4px solid var(--blue);background:var(--quote);border-radius:0 8px 8px 0}blockquote p{margin:4px 0}code{font-family:ui-monospace,'Noto Sans Mono CJK TC',Consolas,monospace;font-size:.88em;background:var(--code);padding:.1em .3em;border-radius:4px;overflow-wrap:anywhere}pre{padding:18px;overflow-x:auto;border:1px solid var(--line);border-radius:8px;background:var(--soft);line-height:1.55}pre code{padding:0;background:none;overflow-wrap:normal;white-space:pre}.table-scroll{max-width:100%;overflow-x:auto;overscroll-behavior-inline:contain;margin:18px 0 24px;border:1px solid var(--line);border-radius:8px}table{width:100%;border-collapse:collapse;min-width:690px;text-align:left;font-size:.94rem}th,td{border-bottom:1px solid var(--line);padding:12px 14px;vertical-align:top;overflow-wrap:anywhere}th{background:var(--head);font-weight:700}tr:last-child td{border-bottom:0}th+th,td+td{border-left:1px solid var(--line)}hr{border:0;border-top:1px solid var(--line);margin:30px 0}footer{border-top:1px solid var(--line);color:var(--muted);font-size:14px;max-width:1060px;margin:auto;padding:22px 32px 42px}@media(max-width:600px){.bar{padding:16px 20px;align-items:flex-start}.bar span{white-space:nowrap}main{padding:32px 20px 60px}h2{margin-top:38px}footer{padding:20px}table{font-size:.9rem}blockquote{padding:12px 14px}}@media print{:root{color-scheme:light;--text:#111;--muted:#444;--bg:#fff;--soft:#fff;--line:#999;--blue:#075b99;--quote:#f1f6fa;--head:#edf3f6;--code:#f1f1f1}header,footer{display:none}main{padding:0;max-width:none}h1{font-size:22pt}h2{break-after:avoid;font-size:16pt}h3{break-after:avoid}p,li{orphans:3;widows:3}table{min-width:0;font-size:9pt}th,td{padding:5px}pre{white-space:pre-wrap;overflow-wrap:anywhere}.table-scroll{overflow:visible}}
+</style></head><body><header><div class="bar"><a class="brand" href="./index.html">學員離線教材包</a><span>離線閱讀版</span></div></header><main><article><h1>學員專案設定與驗測導覽</h1>
+<blockquote>
+<p>離線教材包：所有教材放在同一資料夾。GitHub、官方文件及其他外部連結需連網。</p>
+</blockquote>
+<blockquote>
+<p>草案：課程主案例 Repo 為公開專案，可自行 Fork 或 Clone；其他教材分享入口與部分測試流程仍待確認。這份文件提供路線與安全檢查，不表示你的環境已設定完成或通過驗測。</p>
+</blockquote>
+<h2>先認識你的起點</h2>
+<p><strong>第一次從零跟做：</strong> 先選課程指定的 checkpoint；看已完成的共同 MVP 用 <code>cp-01-done</code>，下文單元 4 的 Git 指令只是切分支示例。接著用 <a href="./03-%E5%AD%B8%E5%93%A1%E8%A8%AD%E5%AE%9A%E5%B0%8D%E7%85%A7%E8%A1%A8%E8%88%87Vercel%E9%83%A8%E7%BD%B2%E6%AD%A5%E9%A9%9F.html">學員設定對照表與 Vercel 部署步驟</a> 配環境，再用記錄卡留下證據。<br>
+課程中的 <strong>Repo、部署專案、公開測試網址與 Checkpoint 是不同的東西</strong>：</p>
+<ul>
+<li>Repo：保存程式碼與文件；分支和 commit 用來辨認版本。</li>
+<li>部署專案：從指定 Repo／分支建立網站，並連接該環境的設定。</li>
+<li>公開測試網址：用瀏覽器實際開啟的網站；網址能開，不代表資料庫和金流也設定正確。</li>
+<li>Checkpoint：課程各階段的參考版本。<code>start</code> 是該階段的起點，<code>done</code> 是完成後的對照；以各單元說明為準，不把完成版當成自己已經做完。</li>
+</ul>
+<p><strong>觀看講師示範</strong> 與<strong>在自己的環境修改</strong>是兩條路。若課程提供並確認可使用的示範網址，可以用來觀看；它不會自動變成你可編輯的網站。跟做需要自己有權操作的 Repo、部署專案及隔離測試環境。課程主案例是公開的 <a href="https://github.com/ms0223900/ziwei-ai-report">ziwei-ai-report</a>，可以 Fork 或 Clone；其他教材的分享方式及講師公開測試網址仍待確認。</p>
+<h2>0｜複製課程專案：Fork 或 Clone</h2>
+<p><strong>想在自己的 GitHub 保存並部署，建議先 Fork 再 Clone；只想在電腦上閱讀或修改，可以直接 Clone。</strong> 兩種方式都只複製程式碼與 Git 紀錄，不會自動建立你的部署網站、Supabase、金流沙盒或環境變數。</p>
+<h3>方法 A｜Fork 到自己的 GitHub，再下載到本機</h3>
+<ol>
+<li>登入 GitHub，開啟 <a href="https://github.com/ms0223900/ziwei-ai-report">課程原始 Repo</a>，選 <strong>Fork</strong>，確認擁有者是自己的帳號後建立。建立時若看到「Copy the main branch only」，可取消勾選以複製更多分支；若已只複製 main，也可以用下方 <code>upstream</code> 步驟取得課程 checkpoint。</li>
+<li>打開自己帳號下的 Fork，確認頁面擁有者是你，而不是 <code>ms0223900</code>。按 <strong>Code</strong> 複製 Fork 的 HTTPS 網址，在 GitHub Desktop、編輯器或終端機 Clone 到電腦。使用終端機時，輸入 <code>git clone</code> 後貼上剛複製的網址；再進入下載的專案資料夾。</li>
+<li>在本機專案資料夾打開終端機，先用 <code>git remote -v</code> 檢查：<code>origin</code> 應指向自己的 Fork。接著加入課程原始 Repo 作為 <code>upstream</code>；如果已經有同名 remote，先檢查它的網址，不要重複新增。</li>
+</ol>
+<pre><code class="language-bash">git remote -v
+git remote add upstream https://github.com/ms0223900/ziwei-ai-report.git
+git fetch upstream
+</code></pre>
+<ol start="4">
+<li>如果要以講師的 checkpoint 作為這次的新起點，可建立自己的工作分支。以下以單元 4 為例，其他單元請先查對照表，替換 checkpoint 與工作分支名稱；如果該名稱已存在，換一個名稱。切換前先保存尚未提交的修改。注意：新分支以講師版本為基礎，不會自動帶入你在其他分支做的成果；已有自己的進度時，先看下方「繼續自己的成果，還是使用 Checkpoint」。</li>
+</ol>
+<pre><code class="language-bash">git status
+git switch -c my-unit04 upstream/cp-04-start
+git rev-parse --short HEAD
+</code></pre>
+<ol start="5">
+<li>記下顯示的 commit 與分支名稱。若要把工作分支保存到自己的 Fork，確認 <code>origin</code> 是自己的 Repo 且沒有機密後，可執行 <code>git push -u origin my-unit04</code>；後續修改需先 commit 再 push。部署時選擇自己的 Repo 與要使用的分支，並在部署紀錄核對實際版本。</li>
+</ol>
+<h3>方法 B｜只 Clone 到本機</h3>
+<p>在希望存放專案的資料夾中執行：</p>
+<pre><code class="language-bash">git clone https://github.com/ms0223900/ziwei-ai-report.git
+cd ziwei-ai-report
+git fetch origin
+git switch -c my-unit04 origin/cp-04-start
+git rev-parse --short HEAD
+</code></pre>
+<p>這裡同樣以單元 4 為例；實際請換成該單元指定的 checkpoint，並在切換前保存尚未提交的修改。此路徑的 <code>origin</code> 指向講師原始 Repo：你可以在本機修改，但不能假定自己有權推送到講師 Repo。要在自己的 GitHub 保存或連接部署，可改採方法 A。</p>
+<h3>複製後先確認</h3>
+<ul>
+<li><code>main</code> 不一定是這節的起點；一般以各單元指定的 <code>cp-NN-start</code> 跟做，<code>cp-NN-done</code> 供完成後對照。起點不一定等於上一單元完成版，以 <a href="./02-%E5%AD%B8%E5%93%A1Checkpoint%E9%80%9F%E6%9F%A5%E8%88%87%E5%AF%A6%E4%BD%9C%E5%85%A5%E5%8F%A3.html">學員 Checkpoint 速查與實作入口</a> 與分支實際內容為準。<code>cp-01-start</code> 是初始 scaffold，與已完成的共同 MVP 不同。</li>
+<li>複製或切換程式碼不會同步修改資料庫。後續依單元檢查自己的隔離測試環境、所需 migration 與授權，不要直接重置或盲目套用 SQL。</li>
+<li>不要把 <code>.env.local</code>、真實金鑰、密碼、token 或個資提交到 GitHub。Fork 的可見性與對外分享範圍也要先確認。</li>
+</ul>
+<h3>繼續自己的成果，還是使用 Checkpoint？</h3>
+<ul>
+<li><strong>繼續自己的專案：</strong> 先確認目前是自己的工作分支，保存已完成的修改，再依下一單元的課程要求繼續實作；不要因為看到下一單元的 <code>start</code>，就直接切過去或重置自己的分支。</li>
+<li><strong>另開參考或救援起點：</strong> 先保存自己的工作，再從指定的講師 checkpoint 另建一個工作分支，供對照或救援。這個新分支的內容以講師版本為準，<strong>不會自動帶入</strong>你在原分支的成果；原分支通常仍保留，可切回查看。</li>
+<li>切換前用 <code>git status</code> 檢查未提交的修改；切換後核對分支與 commit。若需要把兩邊的變更合併，先比較差異並確認做法，不要為了跟上進度直接覆蓋或強制重置。</li>
+<li>對照程式版本時，也要另行核對資料庫與部署環境。課程 checkpoint 的起點不一定等於上一單元的完成版。</li>
+</ul>
+<h3>複製後：本機啟動入口</h3>
+<p>以下以 <code>cp-04-start</code> 的 Repo 結構為例，適合已選好分支且準備在本機操作的人。各單元實際需要的服務可能不同；這是啟動入口，不表示全部設定或驗測已完成。<strong>乾淨環境的完整跟做流程仍待實測。</strong></p>
+<ol>
+<li>確認已安裝 Git、Node.js 與 npm，並在終端機分別執行 <code>git --version</code>、<code>node --version</code>、<code>npm --version</code>。以目前單元 4 起點的套件鎖定檔為例，可使用 Node.js 24；其他 checkpoint 或日後更新請重新核對套件要求。</li>
+<li>在專案根目錄確認分支與檔案：<code>git status</code>、<code>git branch --show-current</code>，並查看該分支的 <code>package.json</code>、<code>package-lock.json</code> 與 <code>.env.example</code>。不要把別的 checkpoint 的設定直接當成這一版的要求。</li>
+<li>若尚未建立 <code>.env.local</code>，複製當前分支的 <code>.env.example</code> 並命名為 <code>.env.local</code>；若檔案已存在，先備份及檢查，不要覆蓋。依當前單元的設定說明，在自己的隔離測試環境填入必要值。AI 預設使用 mock，只代表不用 OpenRouter 金鑰；以 <code>cp-01-done</code> 為例，正常報告仍須先完成隔離 Supabase 的 reports 遷移、後端授權與環境變數。</li>
+<li>在專案根目錄執行 <code>npm ci</code> 安裝 lockfile 指定的依賴，完成後執行 <code>npm run dev</code>。依終端機顯示的本機網址開啟網站；如果啟動失敗，先記下不含機密的第一行錯誤，再檢查 Node 版本與環境設定。</li>
+<li>網頁能開只表示本機開發伺服器有回應；需要資料庫的流程、登入或付款仍須按單元另行驗證。本機網址不等於外部服務可連到的公開網址。</li>
+</ol>
+<p><code>.env.local</code> 應只留在自己的環境，不貼入訊息或 Repo。提交前用 <code>git status</code> 檢查；忽略規則不會自動移除已被追蹤的機密檔案。若曾提交秘密，先停止分享並處理憑證，不要只依賴刪除檔案。</p>
+<h2>1｜選擇版本並記下環境</h2>
+<ol>
+<li>依目前單元查看 <a href="./02-%E5%AD%B8%E5%93%A1Checkpoint%E9%80%9F%E6%9F%A5%E8%88%87%E5%AF%A6%E4%BD%9C%E5%85%A5%E5%8F%A3.html">學員 Checkpoint 速查與實作入口</a>，核對適用的 <code>start</code>／<code>done</code>、分支與 commit。課程 Repo 為公開專案；分支可能更新，使用前請重新核對版本。</li>
+<li>記下你實際使用的是自己的 Repo，還是講師的參考版本。要切換分支或套用其他起點前，先確認目前未提交的工作已妥善保存；不確定時先停下來詢問。</li>
+<li>在部署平台核對連接的 Repo、分支、實際部署紀錄與網站網址；分支最新版本不一定就是目前網站跑的版本。</li>
+<li>使用 <a href="./04-%E5%B0%88%E6%A1%88%E7%92%B0%E5%A2%83%E8%88%87%E9%A9%97%E6%B8%AC%E8%A8%98%E9%8C%84%E5%8D%A1.html">專案環境與驗測記錄卡（可複製）</a> 記錄版本與各服務的對應關係。完整網址或環境識別若不適合公開，請保存在自己的私人記錄中。</li>
+</ol>
+<h2>2｜先確認公開網址與核心功能</h2>
+<p>用無痕視窗開啟自己的測試網址，依第一堂 MVP 的操作檢查三件事：<strong>輸入進得去、操作點得動、預期的核心結果看得到</strong>。記錄當次結果；失敗時先確認網址是否對應剛才核對的部署版本。<br>
+這一步只確認公開訪客的核心流程，<strong>不等於</strong>登入、會員權限、付款、資料庫或整個產品都已驗收。<br>
+如果自己的網址找不到、打不開或核心流程跑不通，先記下卡在哪一問與使用的版本；若講師已提供可用的 Checkpoint 網址，可先切換到講師環境觀看與驗測，再回來處理自己的環境。記錄卡要標明實際測的是講師還是自己的網站；講師網站不是自己的部署，也不代表自己的功能已完成。講師網址與取得方式仍待確認。</p>
+<h2>3｜對齊隔離資料庫與外部服務</h2>
+<ul>
+<li><strong>Supabase：</strong> 確認部署環境連到自己有權使用的隔離測試專案。比對該單元與 checkpoint 要求的資料表、migration 與授權；先看目前狀態，不要為了「補齊」而盲目重跑、刪表或直接套用其他階段的 SQL。</li>
+<li><strong>登入：</strong> 使用自己建立的測試帳號，依當前 Supabase 設定檢查註冊、登入、重整後的登入狀態與登出。若服務要求驗證信，依該環境設定處理；登入成功不等於已取得付費權限。</li>
+<li>金流：需要付款的單元才檢查綠界沙盒。先確認網站、資料庫、沙盒設定及接收通知的網址屬於同一套測試環境；以自己的部署網址為準，不照抄講師站的 BASE。綠界 Webhook 的接收網址必須讓金流服務從公網連得到；本機 <code>localhost</code> 或需要登入才可存取的預覽頁，不應直接假定可接收通知。部署成功或付款回跳都不能證明 Webhook 可達。若使用 Tunnel，網址變更後重新核對相關設定並依環境重啟／重新部署。設定與測試請以學員設定對照表及課程核准的版本為準，不使用 Repo 中未經核准的錄製、重置或重播工具。</li>
+<li>環境設定值只放在適當的平台設定欄位；伺服器專用金鑰不可放到前端、截圖、文件、Repo 或求助訊息。變更設定後，依部署平台實際流程重新部署並核對生效的版本。</li>
+</ul>
+<h2>4｜怎麼判斷驗測結果</h2>
+<p>先寫下「預期發生什麼」，操作後再記錄「實際發生什麼」與可供核對的證據。付款回跳頁或成功畫面本身，<strong>不是</strong>付款通知已驗證或權益已履行的證據；需依該單元檢查對應的訂單、事件與交付結果。固定 payload 與模擬流程也不等於真實付款。<br>
+沒有執行、沒有證據或無法確認的項目，標記「待驗證」，不要當成通過。本機自動化測試通過，也不代表已驗證真實 Supabase 與金流串接。</p>
+<h2>5｜單元 8：先看懂，再決定是否跟做</h2>
+<p>單元 8 以觀看與理解驗測方法為主；想跟做時，只使用自己的隔離測試環境，並先確認網站、資料庫與金流設定一致。</p>
+<ul>
+<li><a href="./05-%E5%96%AE%E5%85%838%E8%A7%80%E5%AF%9F%E7%9F%A9%E9%99%A3%E8%88%87%E8%99%95%E7%BD%AE%E5%8D%A1.html">單元 8 觀察矩陣與處置卡（學員選讀）</a>：用 13 個案例記示範證據或待驗證項目。填好卡片不代表已修復或自己已實跑。</li>
+<li>觀察版不需要登入他人的環境、建立測試帳號、重播通知或修改資料。不要使用 Repo 中未經核准的建帳、重置或測試腳本。</li>
+<li>若日後提供自行實測步驟，先確認是有權操作的隔離測試環境、影響範圍及備份／還原方式；不要手動修改訂單或權益來假裝通過。</li>
+</ul>
+<h2>卡住時先做什麼</h2>
+<ol>
+<li>停止重複操作，記下目前單元、checkpoint／commit、自己的測試環境、預期與實際結果。</li>
+<li>先核對部署版本、服務是否指向同一套隔離環境，以及最近是否改過網址或設定。若使用 Tunnel，確認目前網址及通知接點是否仍對應。</li>
+<li>先按 <a href="./03-%E5%AD%B8%E5%93%A1%E8%A8%AD%E5%AE%9A%E5%B0%8D%E7%85%A7%E8%A1%A8%E8%88%87Vercel%E9%83%A8%E7%BD%B2%E6%AD%A5%E9%A9%9F.html">學員設定對照表與 Vercel 部署步驟</a> 核對症狀。外部事件等待超過 3 分鐘，或 Tunnel 排查超過 5 分鐘時，先停止並留下狀況給講師判讀；不要改用舊版 Rescue Kit 的重播、reset 或 SQL。</li>
+<li>求助時提供去識別的錯誤訊息與步驟，<strong>不要提供密碼、API key、token、cookie、個資或正式環境資料</strong>。</li>
+</ol>
+<h2>參考與發布前確認</h2>
+<ul>
+<li>尚待確認：Repo 以外教材的分享與下載方式、講師測試網址、發布時各 checkpoint 最新版本、乾淨環境安裝／啟動／部署及帳號腳本實測結果。</li>
+<li>單元 8 的觀察素材以觀看與閱讀為主，不表示自行實跑的流程已備妥；如有後續跟做步驟，須另行確認版本與安全性。</li>
+<li>此頁不取代各單元的程式碼設定說明或官方服務文件；連結與可下載版本在正式發布前需再檢查。</li>
+</ul>
+</article></main><footer>學員離線教材包 · 外部連結需連網</footer></body></html>

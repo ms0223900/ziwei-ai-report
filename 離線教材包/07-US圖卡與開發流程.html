@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>US 圖卡與開發流程｜第 4～7 章</title><style>
+:root{color-scheme:light dark;--text:#252626;--muted:#555d62;--bg:#fff;--soft:#f5f8fa;--line:#d7e0e5;--blue:#075b99;--quote:#eaf3f9;--head:#edf3f6;--code:#f0f3f4}
+@media(prefers-color-scheme:dark){:root{--text:#ebeff0;--muted:#c1c9cd;--bg:#191d20;--soft:#22292d;--line:#46545b;--blue:#9ccffc;--quote:#233743;--head:#2c383e;--code:#293237}}
+*{box-sizing:border-box}html{background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,BlinkMacSystemFont,'Noto Sans TC','Noto Sans CJK TC',sans-serif;font-size:16px;line-height:1.65}body{margin:0}header{border-bottom:1px solid var(--line);background:var(--soft)}.bar{max-width:1060px;margin:auto;padding:18px 32px;display:flex;align-items:center;justify-content:space-between;gap:16px;font-size:14px;color:var(--muted)}.brand{font-weight:700;color:var(--text);text-decoration:none}.bar a:focus-visible,a:focus-visible,.table-scroll:focus-visible{outline:3px solid var(--blue);outline-offset:3px}main{max-width:1060px;margin:auto;padding:44px 32px 80px}article{max-width:100%}h1{font-size:clamp(1.9rem,3.7vw,2.55rem);line-height:1.25;letter-spacing:-.025em;margin:0 0 26px}h2{font-size:1.45rem;line-height:1.35;margin:48px 0 14px;padding-bottom:9px;border-bottom:1px solid var(--line)}h3{font-size:1.15rem;line-height:1.4;margin:30px 0 10px}h4{font-size:1rem;margin:24px 0 8px}p,li{overflow-wrap:anywhere}p{margin:12px 0}a{color:var(--blue);text-decoration-thickness:1px;text-underline-offset:3px}a:hover{text-decoration-thickness:2px}ul,ol{padding-left:1.6em;margin:10px 0 16px}li{margin:6px 0}blockquote{margin:16px 0;padding:12px 18px;border-left:4px solid var(--blue);background:var(--quote);border-radius:0 8px 8px 0}blockquote p{margin:4px 0}code{font-family:ui-monospace,'Noto Sans Mono CJK TC',Consolas,monospace;font-size:.88em;background:var(--code);padding:.1em .3em;border-radius:4px;overflow-wrap:anywhere}pre{padding:18px;overflow-x:auto;border:1px solid var(--line);border-radius:8px;background:var(--soft);line-height:1.55}pre code{padding:0;background:none;overflow-wrap:normal;white-space:pre}.table-scroll{max-width:100%;overflow-x:auto;overscroll-behavior-inline:contain;margin:18px 0 24px;border:1px solid var(--line);border-radius:8px}table{width:100%;border-collapse:collapse;min-width:690px;text-align:left;font-size:.94rem}th,td{border-bottom:1px solid var(--line);padding:12px 14px;vertical-align:top;overflow-wrap:anywhere}th{background:var(--head);font-weight:700}tr:last-child td{border-bottom:0}th+th,td+td{border-left:1px solid var(--line)}hr{border:0;border-top:1px solid var(--line);margin:30px 0}footer{border-top:1px solid var(--line);color:var(--muted);font-size:14px;max-width:1060px;margin:auto;padding:22px 32px 42px}@media(max-width:600px){.bar{padding:16px 20px;align-items:flex-start}.bar span{white-space:nowrap}main{padding:32px 20px 60px}h2{margin-top:38px}footer{padding:20px}table{font-size:.9rem}blockquote{padding:12px 14px}}@media print{:root{color-scheme:light;--text:#111;--muted:#444;--bg:#fff;--soft:#fff;--line:#999;--blue:#075b99;--quote:#f1f6fa;--head:#edf3f6;--code:#f1f1f1}header,footer{display:none}main{padding:0;max-width:none}h1{font-size:22pt}h2{break-after:avoid;font-size:16pt}h3{break-after:avoid}p,li{orphans:3;widows:3}table{min-width:0;font-size:9pt}th,td{padding:5px}pre{white-space:pre-wrap;overflow-wrap:anywhere}.table-scroll{overflow:visible}}
+</style></head><body><header><div class="bar"><a class="brand" href="./index.html">學員離線教材包</a><span>離線閱讀版</span></div></header><main><article><h1>US 圖卡與開發流程｜第 4～7 章</h1>
+<blockquote>
+<p>離線教材包：所有教材放在同一資料夾。GitHub、官方文件及其他外部連結需連網。</p>
+</blockquote>
+<p>這份筆記供學員跟做、理解 US 圖卡及驗收使用。只在自己有權操作的隔離測試環境和金流沙盒練習；執行遷移或其他資料變更前，先確認目標、影響範圍與備份／還原方式。不要使用他人的帳號或執行 Repo 中未經核准的建帳、重置、資料填充與重播工具。交給 AI 的內容與求助紀錄不得包含密碼、金鑰、token、cookie、真實個資或敏感網址。<strong>US（User Story）檔是實作與驗收的依據；圖卡是影片上看得完的摘要；Prompt 是每一輪交給 AI 的指令。</strong> 圖卡可以把一對 Test-First US 合在一起講，但交給 AI 時要拆成兩輪：測試卡先做、實作卡後做。</p>
+<blockquote>
+<p><strong>課程示範，不留真人資料：</strong> 測試帳號與案例用於自己有權操作的隔離環境。測試會員、報告、證據和交給 AI 的內容，請使用「測試甲」等虛構姓名及虛構資料；不要輸入或留存自己或他人的真實姓名、生日、電話等個人資訊。分享截圖、log 或驗收紀錄前再次檢查並去識別；完整帳密、金鑰和 cookie 不放進 Prompt 或紀錄。</p>
+</blockquote>
+<h2>本篇摘要</h2>
+<ul>
+<li><strong>用途</strong>：供學員跟做、理解 US 圖卡及逐條驗收；實作範圍是 AI 第二堂第 4～7 章，另附第 8 章觀察矩陣入口。</li>
+<li><strong>工作順序</strong>：先核對版本與依賴，再依 US 策略安排 AI 工作；一輪只做一張 US，先提計畫並等確認。</li>
+<li><strong>兩條主線</strong>：Test-First 先紅後綠；Test-After 先實作再驗證。P5 是任一階段都可使用的卡關支線，不是必經步驟。</li>
+<li><strong>證據界線</strong>：程式、fake 測試與實際 Supabase／綠界沙盒屬不同層級；沒有當次證據就標「無法確認」。</li>
+</ul>
+<h2>1. 先認版本，再選這一輪的 US</h2>
+<h3>各章起點與完成版</h3>
+<div class="table-scroll" role="region" aria-label="表格，可水平捲動" tabindex="0"><table>
+<thead>
+<tr>
+<th>課程章節</th>
+<th>學員起點</th>
+<th>完成版對照</th>
+<th>起點已有，不重做</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>第 4 章｜單次付款 × 終身解鎖</td>
+<td><code>cp-04-start</code> · <code>37b196b</code></td>
+<td><code>cp-04-done</code> · <code>47b0fd5</code></td>
+<td>US-001、005、006、007：金流環境變數槽位、記憶體 fake 的 <code>orders</code>、簽章工具與測試。從 US-004 開始。<a href="https://github.com/ms0223900/ziwei-ai-report/blob/37b196b9d34f02bafb5cdc472ae04d9a0bde31a7/docs/user-stories/ziwei-unit4-ecpay-sandbox-unlock/README.md">[2]</a></td>
+</tr>
+<tr>
+<td>第 5 章｜點數包 × 單點解鎖</td>
+<td><code>cp-05-start</code> · <code>02e5053</code></td>
+<td><code>cp-05-done</code> · <code>5dbad73</code></td>
+<td>US-001～005、010～011：第二方案、點數／解鎖遷移與 RPC、fake、報告擁有者寫入。遷移檔已提供，不等於你的資料庫已套用。<a href="https://github.com/ms0223900/ziwei-ai-report/blob/02e5053268cc3269bc8032dc4d3b35a3e1f6c902/docs/user-stories/ziwei-unit5-points-pack-unlock/README.md">[3]</a></td>
+</tr>
+<tr>
+<td>第 6 章｜月繳訂閱 × 週期權益</td>
+<td><code>cp-06-start</code> · <code>8174e5c</code></td>
+<td><code>cp-06-done</code> · <code>ebd88e2</code></td>
+<td>US-001～007、020～021：第三方案、訂閱與事件遷移／RPC、fake、proxy 例外、測試素材工具。US-016～019 學員略過；US-022～023 由講師在完成版示範，不是起點提供品。<a href="https://github.com/ms0223900/ziwei-ai-report/blob/8174e5c39a62d67a4044ded6ae6dc04c6a57a88b/docs/user-stories/ziwei-unit6-monthly-subscription/README.md">[4]</a></td>
+</tr>
+<tr>
+<td>第 7 章｜付款後結果 × 通知與管理</td>
+<td><code>cp-07-start</code> · <code>909bf5b</code></td>
+<td><code>cp-07-done</code> · <code>730f017</code></td>
+<td>US-001～012、015～017、024～025 已提供，包括通知與管理紀錄遷移、fake、通知 helper、既有付款後接點及管理補償 API。遷移檔存在不代表已套用；結果頁與通知 UI 不在學員起點。<a href="https://github.com/ms0223900/ziwei-ai-report/blob/909bf5b55275868415f882e647359a5760d9422d/docs/user-stories/ziwei-unit7-post-payment-delivery/README.md">[20]</a></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>版本判讀：</strong> 第 4～6 章依 repo 的 12/03 快照整理；第 7 章起點與完成版已再查遠端。以上是核對當時的分支快照，分支可能更新；實作時以課程核准的版本為準，不自動把最新分支 tip 當成指定起點。實作前抓遠端、記下 <code>git rev-parse --short HEAD</code>；同一章後半節承接前半節的成果，不切回乾淨 start。也不要假設前一章 done 的所有檔案都在下一章 start；只使用當章指定的學員素材。<br>
+每張卡都寫 <strong>章／US 編號</strong>（例如 <code>U5／US-008</code>；<code>U4／US-008</code> 是另一件事）。開工前讀該章 <code>docs/user-stories/…/README.md</code> 的依賴圖、對應 US <code>.md</code>、<code>AGENTS.md</code>；有衝突再讀 README 指向的規格。U4 明寫覆蓋「本版不做金流」，U5 明寫覆蓋「本版不做扣點」，U6 README 明寫的是覆蓋 <code>docs/spec.md</code>「不建 subscriptions」。<strong>不要把某章的覆寫句整段搬到其他章，也不要順手改共用規範。</strong><a href="https://github.com/ms0223900/ziwei-ai-report/blob/37b196b9d34f02bafb5cdc472ae04d9a0bde31a7/docs/user-stories/ziwei-unit4-ecpay-sandbox-unlock/README.md">[2]</a><a href="https://github.com/ms0223900/ziwei-ai-report/blob/02e5053268cc3269bc8032dc4d3b35a3e1f6c902/docs/user-stories/ziwei-unit5-points-pack-unlock/README.md">[3]</a><a href="https://github.com/ms0223900/ziwei-ai-report/blob/8174e5c39a62d67a4044ded6ae6dc04c6a57a88b/docs/user-stories/ziwei-unit6-monthly-subscription/README.md">[4]</a></p>
+<h2>2. US 檔怎麼寫，怎麼變成影片圖卡</h2>
+<h3>先寫完整版 US</h3>
+<p>先把可執行的完整版寫清楚，再縮成卡面。<strong>AC（Acceptance Criteria，驗收條件）要寫成可觀察的結果，不寫「串接完成」「功能正常」。</strong> 例如「已開通會員買 <code>points_pack_5</code> → 200 且新增一筆 <code>pending</code>、金額 49 的訂單」，比「點數可以買」更能指引測試。<a href="https://github.com/ms0223900/ziwei-ai-report/blob/5dbad73804e71dec526c5d8ed8682b06e9454c78/app/api/payments/checkout/route.test.ts">[7]</a></p>
+<pre><code class="language-plain">U{章}／US-{編號}｜{可辨識的動作}
+故事：身為{角色}，我想要{能力}，以便{得到的結果}。
+策略：{Test-First／Test-After／文件或探索驗收}；優先級：{P0…}；依賴：{US／課前提供品}。
+起點：{branch／SHA、前節已完成項}；交付：{檔案／可觀察行為}。
+範圍：只改{檔案或行為}；不改{既有契約、隔壁 US、下一章功能}。
+AC-01：給定{起始狀態}，當{動作}，應看到{回應、資料變化或必須不變的值}。
+證據：{指令／測試名／檔案／畫面}；如果靠 fake 仍不足，列出實際需重跑的環境。
+</code></pre>
+<h3>UC-1～UC-7 圖卡規格</h3>
+<div class="table-scroll" role="region" aria-label="表格，可水平捲動" tabindex="0"><table>
+<thead>
+<tr>
+<th>圖卡</th>
+<th>放什麼</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>UC-1 路線條</td>
+<td>開場顯示本節做到哪，結尾顯示下一站；標出提供、現在做、已完成、略過。不把所有 US 擠進一條線；每條最多 8 格、每格短標籤。</td>
+</tr>
+<tr>
+<td>UC-2 任務卡</td>
+<td>US 編號、策略、優先級、依賴、約 30 字內目標，以及「做完會看到什麼」。優先級 <code>P0</code> 不是開工指令 <code>P0</code>。</td>
+</tr>
+<tr>
+<td>UC-3 驗收卡</td>
+<td>3～5 個可勾選結果，每條 ≤28 字；長清單可挑 4 條關鍵風險，指回 US 全文。底部放 <code>$</code> 測試指令或人工驗收入口；有證據才打勾。</td>
+</tr>
+<tr>
+<td>UC-4 開工 Prompt 卡</td>
+<td>≤140 字，保留「一輪一張／先提計畫等確認／列出要改的檔案／寫出不做的事」。完整路徑與指令留在教材。</td>
+</tr>
+<tr>
+<td>UC-5 紅綠燈卡</td>
+<td>指令、實際結果、第一個有意義的失敗原因。Test-First 才有紅→綠；講師歷史數字不是學員的指定測試數。</td>
+</tr>
+<tr>
+<td>UC-6 提供品卡</td>
+<td>最多 5 項，寫明對應 US 與用途；區分「已在 start」「另附工具」「只有 done 有」。有 SQL 不等於已套用。</td>
+</tr>
+<tr>
+<td>UC-7 成果對照卡</td>
+<td>對照 done 的對外行為，而不是逐行抄程式。寫法不同不用管，行為不同才補。學員版若沒有該 UI，就用 API／資料證據，不強做畫面卡。</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>畫面順序可調，實作順序不能倒過來。</strong></p>
+<h2>3. P0～P5：每一輪怎麼叫 AI 做事</h2>
+<h3>互動示意｜選策略，逐步查看流程</h3>
+<p>選擇 Test-First 或 Test-After，點選步驟查看做法；任何階段都可進入 P5 卡關支線，再返回原步驟。P4 有證據判斷練習。互動內容僅供示意，不會執行測試，也不能取代實際驗收。完整 Prompt 與範例見下方。<br>
+<a href="./08-US%E4%BA%92%E5%8B%95%E6%B5%81%E7%A8%8B%E7%A4%BA%E6%84%8F.html">開啟互動流程示意（離線 HTML）</a></p>
+<ul>
+<li><strong>Test-First：<strong><strong><code>P0 → P1 → P2 → P4</code></strong></strong>。</strong> P0 先開測試 US；換實作 US 時重新確認範圍與計畫。P1 紅、P2 綠使用同一條核心指令；再跑相關回歸。</li>
+<li><strong>Test-After：<strong><strong><code>P0 → P3 → P4</code></strong></strong>。</strong> 常見於遷移或 UI 流程，先依 AC 做出行為，再補測試或人工驗收。P3 不是 P2 後固定多做一輪。純文件／探索 US 以交付物與可重現步驟驗收，不造紅燈。</li>
+<li><strong>P5 是卡關支線。</strong> 先定位原因，確認新計畫後回到原階段。不讓 AI 以「除錯」為名改隔壁 US、放寬斷言或擴大權限。</li>
+</ul>
+<div class="table-scroll" role="region" aria-label="表格，可水平捲動" tabindex="0"><table>
+<thead>
+<tr>
+<th>Prompt</th>
+<th>可直接改欄位使用的句型</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>P0 開工</strong></td>
+<td>讀 <code>{US_README}</code>、<code>AGENTS.md</code>、<code>{US_PATH}</code>；需要時再讀 <code>{UNIT_SPEC}</code>。在 <code>{CHECKPOINT／前節成果}</code> 上這一輪只做 <code>{US_ID}</code>，策略 <code>{STRATEGY}</code>。先列「檔案、原因、AC 對應證據、依賴是否已具備」，等我確認，先不要改檔。不做 <code>{OUT_OF_SCOPE}</code>。</td>
+</tr>
+<tr>
+<td><strong>P1 紅燈（測試失敗）</strong></td>
+<td>只做 <code>{TEST_US}</code>，寫 <code>{TEST_FILE}</code>，不實作。跑 <code>{TEST_CMD}</code>；貼失敗測試名與第一行原因，說明它證明哪條新行為還不存在。若這張 US 明寫允許最小空殼，只補到能載入為止；若先綠，先查起點／斷言，不要故意寫壞。</td>
+</tr>
+<tr>
+<td><strong>P2 綠燈（測試通過）</strong></td>
+<td>只做 <code>{IMPLEMENTATION_US}</code>，保留 P1 的新行為斷言。跑同一條 <code>{TEST_CMD}</code>，再跑 <code>{REGRESSION_CMD}</code>；列實際輸出、變更檔案及仍未驗證的環境。</td>
+</tr>
+<tr>
+<td><strong>P3 先做後測</strong></td>
+<td>只依 <code>{US_PATH}</code> 實作；完成後依 <code>{AC_LIST}</code> 補 <code>{TEST_FILE／人工步驟}</code>。記下前置資料、操作、實際結果與不該變的值；把「本地測試」和「已在指定環境驗證」分開。</td>
+</tr>
+<tr>
+<td><strong>P4 只驗收</strong></td>
+<td>有 <code>/us-acceptance-check</code> 就指定 <code>{US_PATH}</code> 使用；沒有就直接貼驗收要求。<strong>不要修改程式或測試。</strong> 逐條回報「通過／未通過／無法確認」，附預期、當次實際、檔案行／測試名／畫面、分支與環境；缺證據就寫下一步。</td>
+</tr>
+<tr>
+<td><strong>P5 卡住</strong></td>
+<td>貼「預期／實際（錯誤第一行）／重現指令與起點／這張 US 的範圍／已試過」。先判斷是未做功能、前置／測試載入問題，還是回歸；先提最小修正，不先動手。畫面與 log 隱去金鑰、cookie、個資。</td>
+</tr>
+</tbody>
+</table></div>
+<p>實際紅燈要能說出<strong>為什麼</strong>：舊閘門把應該放行的請求擋下，是有效紅燈；拼錯路徑、缺依賴不是。若 US 明定「起點沒有這個模組」，可照該 US 的寫法展示缺模組紅燈，或先加最小空殼再驗行為；例如 6-2 明訂 resolver 空殼先回 <code>none</code>。</p>
+<h2>4. 第 4～7 章：每節實際做什麼</h2>
+<h3>第 4 章｜先建單，後端確認後才解鎖</h3>
+<div class="table-scroll" role="region" aria-label="表格，可水平捲動" tabindex="0"><table>
+<thead>
+<tr>
+<th>節次</th>
+<th>US 路線與證據</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>4-1 建單</strong></td>
+<td>US-004 <strong>Test-After</strong>：先寫 <code>orders</code> 遷移再驗。US-008→009 方案表／交易編號、US-010→011 Checkout <strong>Test-First</strong>。方案 <code>unlock_report_lifetime</code> 由伺服器定價 99 TWD；建完只應新增 <code>pending</code> 訂單，不能先開通。測試入口：<code>npx vitest run lib/payments/plans.test.ts lib/payments/merchant-trade-no.test.ts</code>、<code>npx vitest run app/api/payments/checkout/route.test.ts</code>。</td>
+</tr>
+<tr>
+<td><strong>4-2 付款入口與回跳</strong></td>
+<td>US-014→015 會員 CTA 視圖 <strong>Test-First</strong>（<code>lib/membership/view.test.ts</code>）；US-016 登入與整頁導轉、US-017 處理中頁 <strong>Test-After</strong>。用瀏覽器 Network 核對：訪客不送建單，已登入才可進付款；回跳只顯示處理中，不代表已付款。沙盒前置參考 US-020 SOP。</td>
+</tr>
+<tr>
+<td><strong>4-3 通知與履約</strong></td>
+<td>US-002→003 proxy 例外、US-012→013 Webhook <strong>Test-First</strong>。看 <code>lib/supabase/session-guards.test.ts</code> 和 <code>app/api/payments/ecpay/webhook/route.test.ts</code>。順序：驗簽／對單與金額 → 模擬不履約、失敗不解鎖 → 成功才 <code>paid</code>＋<code>unlocked</code>。本地前後對照要留訂單和權益，不能只截回應；同一事件重送只證明該重送情境，不等於驗過並行。US-023 留給下一章的是 <code>plan_id</code> 分流接點，不實作加點。<a href="https://github.com/ms0223900/ziwei-ai-report/blob/37b196b9d34f02bafb5cdc472ae04d9a0bde31a7/docs/user-stories/ziwei-unit4-ecpay-sandbox-unlock/README.md">[2]</a></td>
+</tr>
+<tr>
+<td><strong>4-4 沙盒驗收</strong></td>
+<td><strong>無新 US</strong>，重點是 P4 與整條路徑。用測試會員保留「付款前 locked／pending → 後端履約後 paid／unlocked → 重登仍已開通」三段證據；失敗／模擬用原本 locked 的帳號另外驗，避免被之前已開通的狀態干擾。<code>1|OK</code> 是通知已被處理，不代表已付款；本地測試素材不能當沙盒付款已驗。</td>
+</tr>
+</tbody>
+</table></div>
+<h3>第 5 章｜買點只加點；用 1 點只解鎖自己的 1 份報告</h3>
+<div class="table-scroll" role="region" aria-label="表格，可水平捲動" tabindex="0"><table>
+<thead>
+<tr>
+<th>節次</th>
+<th>US 路線與證據</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>5-1 建單與加點</strong></td>
+<td>US-006→007 建單閘門、US-008→009 履約分派，兩組 <strong>Test-First</strong>。已終身開通仍能買 <code>points_pack_5</code>（49 TWD），但不能再買終身方案；Webhook 依資料庫訂單的 <code>plan_id</code> 分派。點數包只加 5 點，終身只改開通狀態；同單不重複加點，已 <code>paid</code> 但缺 credit 時仍可補履約。用 Checkout／Webhook Vitest 先驗 route 和 fake；<strong>fake 綠了不代表 Supabase 的 RPC 交易與唯一性實跑過。</strong><a href="https://github.com/ms0223900/ziwei-ai-report/blob/02e5053268cc3269bc8032dc4d3b35a3e1f6c902/docs/user-stories/ziwei-unit5-points-pack-unlock/README.md">[3]</a></td>
+</tr>
+<tr>
+<td><strong>5-2 扣點、讀取、畫面</strong></td>
+<td><strong>Test-First</strong>：US-012→013 單點解鎖 route（<code>app/api/reports/unlock-with-point/route.test.ts</code>）、US-014→015 進階 GET 擁有者檢查（<code>npx vitest run &quot;app/api/reports/[persistId]/route.test.ts&quot;</code>）、US-016→017 會員視圖、US-019→020 已解鎖清單 API（<code>app/api/report-unlocks</code>）。<strong>Test-After</strong>：US-018 報告買點／解鎖、US-024 首頁買點、US-021 已解鎖選單、US-022 中性回跳文案；US-023 以測試帳號及交棒紀錄驗收。可分批實作，先確認各 UI 所依賴的 route 已綠。<a href="https://github.com/ms0223900/ziwei-ai-report/blob/02e5053268cc3269bc8032dc4d3b35a3e1f6c902/docs/user-stories/ziwei-unit5-points-pack-unlock/README.md">[3]</a></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>5-2 最小人工實測證據：</strong> 先在自己的測試環境套用兩份點數遷移。準備 A、B 兩位測試會員；A 起始餘額為 0、全域狀態為 <code>locked</code>。A 登入後先買點，回首頁確認餘額，保留訂單 <code>paid</code> 與帳本 <code>+5</code> 的證據；付款回跳不保留原本畫面上的報告，所以這時才新建一份自己的報告，記下 <code>reports.id</code>（即 <code>persist_id</code>，不是 <code>basic_json.report_id</code>）。解鎖後保留帳本 <code>−1</code> 與該份 <code>report_unlocks</code> 列；預期餘額為 4、全域仍 <code>locked</code>，該報告能讀、重登清單仍存在。B 從 0 點開始，先記錄基準，再驗餘額不足且沒有新增扣點或解鎖列。擁有者檢查要在權益之前；有點數餘額不表示報告已解鎖。以上是待實測的預期，不是已完成的驗收。<a href="https://github.com/ms0223900/ziwei-ai-report/blob/02e5053268cc3269bc8032dc4d3b35a3e1f6c902/docs/user-stories/ziwei-unit5-points-pack-unlock/README.md">[3]</a></p>
+<h3>第 6 章｜通知取得權益；期末決定訂閱能不能看</h3>
+<p><strong>6-1 前置：</strong><code>cp-06-start</code> 已提供 US-003／004 的訂閱表與 RPC 遷移檔，但學員仍須自行套用至測試 Supabase。先核對目標環境、套用結果與所需表／函式；未套用或未實測時，不得把真實訂閱建立、續訂或 RPC 履約標為已驗。fake 測試與實際資料庫是不同層級的證據。<a href="https://github.com/ms0223900/ziwei-ai-report/blob/8174e5c39a62d67a4044ded6ae6dc04c6a57a88b/docs/user-stories/ziwei-unit6-monthly-subscription/README.md">[4]</a></p>
+<div class="table-scroll" role="region" aria-label="表格，可水平捲動" tabindex="0"><table>
+<thead>
+<tr>
+<th>節次</th>
+<th>US 路線與證據</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>6-1 建單、首次、續訂</strong></td>
+<td>三組 <strong>Test-First</strong>：US-008→009 月繳建單（19 TWD；期末未過或 5 分鐘內有 pending 單回 409，建單不建立訂閱）、US-010→011 <code>ReturnURL</code> 首次授權（可信通知才建立訂閱）、US-012→013 <code>PeriodReturnURL</code>（第二期延展一次，首次的週期通知不多延一期）。週期測試：<code>npx vitest run app/api/payments/ecpay/period-webhook</code>；完成版 route 先確認簽章、訂單與金額，再交給 RPC；成功事件用訂單編號與期數去重。測試素材與實際供應商通知仍是兩種證據。<a href="https://github.com/ms0223900/ziwei-ai-report/blob/ebd88e28147ee98826180ea739fed1284680d054/app/api/payments/ecpay/period-webhook/route.ts">[16]</a></td>
+</tr>
+<tr>
+<td><strong>6-2 權限與失效</strong></td>
+<td>學員只做 US-014→015 <strong>Test-First</strong>。先查擁有者，再按「永久 → 單點 → 訂閱」取權益；訂閱判斷 <code>current_period_end &gt;= now</code>，不看 <code>status</code> 或會員快取；已單點解鎖的報告不因訂閱失效而失去權益。<code>npx vitest run lib/entitlements app/api/reports</code>；測試結果以當次實跑為準。學員版沒有月繳 UI：自己的報告有權益 200、沒權益 403；他人報告或無 owner 舊列 404。<a href="https://github.com/ms0223900/ziwei-ai-report/blob/ebd88e28147ee98826180ea739fed1284680d054/lib/entitlements/resolve.ts">[17]</a></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>6-2 講師示範另算：</strong> D 扣款失敗變 <code>past_due</code>，期末不變，重送不多一筆事件；本地取消要留下訂單／訂閱／事件，訂閱權益停止，不等於取消綠界合約，也不移除既有永久或單點權益。到期不需通知：即使狀態顯示 <code>active</code>，期末過了仍不能看；不要把「只因時間到期」講成「等同已取消，之後一定不可能續訂」。重登 A／B／C 預期是 200／403／403；C 有點數餘額但未解鎖該份報告，仍 403。這些是講師完成版展示或預期結果，不能當作學員當次紀錄。</p>
+<blockquote>
+<p><strong>課程示範 Reset 的資料影響：</strong><code>cp-08-start</code>／<code>7ef6279</code> 的訂閱 Checkpoint reset 會清除 A～D 示範帳號的既有資料並重建部分測試狀態；符合固定交易編號的其他帳號訂單也可能受影響。此說明不表示本章要求執行 reset。若課程提供核准的操作，請先確認隔離環境、版本、受影響資料與備份／還原方式；詳見 <a href="./03-%E5%AD%B8%E5%93%A1%E8%A8%AD%E5%AE%9A%E5%B0%8D%E7%85%A7%E8%A1%A8%E8%88%87Vercel%E9%83%A8%E7%BD%B2%E6%AD%A5%E9%A9%9F.html">學員設定對照表與 Vercel 部署步驟</a> 的「課程示範 Reset」。</p>
+</blockquote>
+<h3>第 7 章｜結果查詢、履約通知與管理查詢</h3>
+<p><strong>前置：</strong> 從 <code>cp-07-start</code> 的 <a href="https://github.com/ms0223900/ziwei-ai-report/blob/909bf5b55275868415f882e647359a5760d9422d/docs/user-stories/ziwei-unit7-post-payment-delivery/README.md">U7 README 與 US 文件</a>確認依賴。通知與管理紀錄遷移已提供，但必須自行在測試 Supabase 核對及套用；fake 測試通過不代表實際資料庫已驗。7-1 的結果頁與通知 UI 由完成版示範，學員版可先以 API 和資料列核對，不需要自行補畫面。</p>
+<h4>7-1｜兩組 Test-First</h4>
+<ul>
+<li><strong>結果讀取：US-018 → 019。</strong> P0 先讀 README、<code>AGENTS.md</code> 和 US-018，列測試案例、檔案、依賴及不做事項，等確認。P1 只寫測試；測試入口可用 <code>npx vitest run lib/orders app/api/orders</code>。例如：<code>pending</code> 仍顯示 <code>accepted</code>；點數訂單 <code>paid</code> 但本筆沒有 credit 時為 <code>needs_manual</code>；未登入為 401，他人的或不存在的訂單為 404。紅燈應能指出缺少的結果讀取行為，不把路徑或依賴錯誤當功能紅燈。</li>
+<li><strong>換 US 才實作。</strong> 重新以 P0 確認 US-019 的檔案與範圍，再用 P2 實作並重跑相同指令。結果 API 只讀，不新增通知、不把訂單標為失敗；網址參數也不能證明付款。P4 分別逐條核對 US-018、019 的完整 AC，以上案例只是重點，不是完整清單。</li>
+<li><strong>履約後通知：US-013 → 014。</strong> 先依 P0／P1 寫測試，再對 US-014 重新確認計畫、用 P2 實作；可執行 <code>npx vitest run app/api/payments/ecpay</code>。核對可信履約成功後才產生站內通知；模擬付款或驗簽失敗不應送成功通知；同事件重送不重複通知；通知寫入失敗不應撤銷已完成的履約。不改既有 SQL／RPC 契約。P4 對兩張 US 各自逐條記錄測試輸出；本機 fake、實際通知資料列與沙盒通知要分層記證據。</li>
+</ul>
+<h4>7-2｜US-026 管理查詢頁，Test-After</h4>
+<ol>
+<li><strong>P0：</strong> 承接 7-1 成果，讀 U7 README、<code>AGENTS.md</code> 及 US-026；確認起點已有 US-024／025 的管理 API。先列管理查詢頁、測試、權限與不做事項，等確認；這一輪不重做補償 API 或擴大權限。</li>
+<li><strong>P3：</strong> 依 AC 實作 <code>app/admin/orders/page.tsx</code> 與需要填寫原因的補償操作，再補測試。核對未登入及非白名單不得讀取管理資料、未填原因不得送出補償請求，並顯示 API 實際結果。補償只處理符合條件、已付款但缺少本筆 credit 的點數訂單，不把它當成任意修改權益的工具。完成版測試檔可參考 <code>app/admin/orders/page.test.tsx</code>；若依此建立後，可跑 <code>npx vitest run app/admin/orders/page.test.tsx</code>，實際檔名不同就替換指令。</li>
+<li><strong>P4：</strong> 不改程式，逐條回報 US-026 的預期、當次實際與證據，並分開記測試替身和真實環境結果。測試中模擬拒絕不等於真實 HTTP 403；須在自己的測試環境、以未列白名單的帳號實測，才能確認。管理操作及紀錄是否確實寫入也要查證，不以畫面顯示推定。</li>
+</ol>
+<h2>5. 兩個可以直接套用的實例</h2>
+<h3>A. Test-First｜U5／US-006→007：已開通會員仍能買點數</h3>
+<ol>
+<li><strong>P0（006）</strong>：在 <code>cp-05-start</code> 讀 <code>docs/user-stories/ziwei-unit5-points-pack-unlock/README.md</code>、<code>AGENTS.md</code> 和「US-006 點數包建單與閘門 測試」。先請 AI 列出會加的 case、測試檔、要看的 <code>pending</code> 欄位；只寫 Checkout 測試，不寫 route，不動 Webhook 或 schema。</li>
+<li><strong>P1（006）</strong>：新增 case：已解鎖會員選 <code>points_pack_5</code> 應回 200；保留終身方案 409 且不插單的回歸；請求自行帶 <code>amount: 1</code>，訂單與付款表單仍應是 49。跑 <code>npx vitest run app/api/payments/checkout/route.test.ts</code>。可能的紅燈是舊閘門回 409 而非 200；若本機已回 200，查是不是站在 done 或斷言沒覆蓋，不造紅燈。</li>
+<li><strong>P2（007）</strong>：換到「US-007 點數包建單與閘門 實作」，確認計畫後才改 Checkout；依可信方案設定金額，只限制終身方案，買點建單不加點、不改權益。重跑同一指令，記錄新 case 與既有 409 的結果。</li>
+<li><strong>P4（007）</strong>：逐條核對 US-007 的四項 AC，各自回報「通過／未通過／無法確認」與當次證據：① US-006 測試轉綠；② 已永久解鎖仍可建點數包 <code>pending</code> 訂單並回綠界表單欄位；③ 已開通買終身仍回 409；④ 未重做簽章／Tunnel。補充核對伺服器金額 49 與 409 不插單。另對 US-006 自己的五項 AC 逐條驗收，包括紅燈紀錄、49 元防竄改、已開通買點、終身 409，以及 401／400 繁中訊息與不寫 pending。完成版測試檔只是程式證據；須貼當次輸出才算本機綠燈，更不能延伸成已完成沙盒付款。<a href="https://github.com/ms0223900/ziwei-ai-report/blob/5dbad73804e71dec526c5d8ed8682b06e9454c78/app/api/payments/checkout/route.test.ts">[7]</a></li>
+</ol>
+<h3>B. Test-After｜U4／US-004：建立 orders 遷移</h3>
+<ol>
+<li><strong>P0（004）</strong>：在 <code>cp-04-start</code> 讀 <code>docs/user-stories/ziwei-unit4-ecpay-sandbox-unlock/README.md</code>、<code>AGENTS.md</code> 與「US-004 建立 orders 遷移」。這輪只做遷移與驗證，先提 SQL、測試檔與預計核對的角色；不改 <code>profiles</code>、不加 <code>reports.user_id</code>、不先做 Checkout 或 Webhook。</li>
+<li><strong>P3（004）</strong>：先請 AI 建立新的時間戳 <code>orders</code> 遷移，再依 AC 補測試，執行實際產生的測試檔。完成版可供對照的檔名是 <code>supabase/migrations/20260918000000_create_orders.sql</code> 與 <code>supabase/migrations/create-orders.migration.test.ts</code>；後者在 <code>cp-04-start</code> 並非現成提供，若 AI 取了不同檔名，指令也要跟著替換。例如使用該建議檔名時，執行 <code>npx vitest run supabase/migrations/create-orders.migration.test.ts</code>。核對 <code>merchant_trade_no</code> 唯一、只允許 <code>pending／paid／failed</code>、讀取受擁有者與 RLS 限制、寫入只給服務端角色。SQL Editor 的管理權限查得到資料，不代表一般會員的 RLS 已驗。</li>
+<li><strong>P4（004）</strong>：分開記「遷移檔內容」「本地測試輸出」「目標測試 Supabase 可套用及角色驗證」。沒套用成功，就不把後續 US-011／013 的資料庫前置標為已滿足。<a href="https://github.com/ms0223900/ziwei-ai-report/blob/37b196b9d34f02bafb5cdc472ae04d9a0bde31a7/docs/user-stories/ziwei-unit4-ecpay-sandbox-unlock/US-004-%E5%BB%BA%E7%AB%8B-orders-%E9%81%B7%E7%A7%BB.md">[19]</a></li>
+</ol>
+<h2>6. P4 回報範本與證據分級</h2>
+<h3>逐條回報範本</h3>
+<pre><code class="language-plain">US：U__／US-___　｜　驗收日期：___
+起點及實際 SHA：___　｜　環境：本機 fake／測試 Supabase／綠界沙盒
+AC 原文｜預期｜當次實際｜通過／未通過／無法確認｜證據｜下一步
+AC-__｜…｜…｜…｜指令＋輸出／測試名／檔案行／畫面與時間｜…
+</code></pre>
+<p>例如 U4／US-004 若目前只查到 US 文件與歷史紀錄：「測試 Supabase 已能套用 orders 遷移」應填 <strong>無法確認</strong>。有 SQL 結構、甚至 Vitest 全綠，都不能代替目標環境套用結果與角色驗證。反之，如果這條 AC 只要求測試檔有某個斷言，檔案行就是可用證據。<strong>每條 AC 需要多強的證據，取決於它承諾做到哪一層。</strong><a href="https://github.com/ms0223900/ziwei-ai-report/blob/37b196b9d34f02bafb5cdc472ae04d9a0bde31a7/docs/user-stories/ziwei-unit4-ecpay-sandbox-unlock/US-004-%E5%BB%BA%E7%AB%8B-orders-%E9%81%B7%E7%A7%BB.md">[19]</a></p>
+<h3>第 8 章｜觀察矩陣與處置卡</h3>
+<p>延伸閱讀：<a href="./05-%E5%96%AE%E5%85%838%E8%A7%80%E5%AF%9F%E7%9F%A9%E9%99%A3%E8%88%87%E8%99%95%E7%BD%AE%E5%8D%A1.html">單元 8 觀察矩陣與處置卡（學員選讀）</a>。這是對照 <code>cp-08-start</code>／<code>7ef6279</code> 的 13 個案例、4 欄觀察表與簡化處置卡，並非原始 13 欄逐項實測矩陣。第 8 章可先觀看與判讀，不要求把 US 交給 AI 或跟跑原始操作；示範與預期不等於自己已實測。符合預期、結果不符和證據不足要分開記錄；例如 U8-N-F 預期是已履約但缺通知，符合該預期可判通過，不代表通知已送達。</p>
+<h2>7. 實作與驗收檢核</h2>
+<h3>待實測事項</h3>
+<ul>
+<li>[ ] 抓取遠端並記錄各章實際 SHA；確認後半節沿用前半節成果與當章提供品。</li>
+<li>[ ] 在目標測試 Supabase 套用第 5、6 章提供的遷移，記錄表／函式及角色驗證結果；第 4 章 orders 遷移也須在目標環境驗證。</li>
+<li>[ ] 補 4-4 沙盒付款成功／失敗、訂單與權益前後狀態及重新登入紀錄。</li>
+<li>[ ] 補 5-2 加點、扣點、已解鎖清單及餘額不足不扣點的當次紀錄。</li>
+<li>[ ] 補 6-2 失效前後、資料列及重新登入的當次紀錄。</li>
+<li>[ ] 第 7 章在自己的測試 Supabase 核對並套用通知與管理紀錄遷移，再以測試、API 與資料列分別記錄 7-1 證據。</li>
+<li>[ ] 第 7 章核對 US-026 管理頁、非白名單權限及當次操作紀錄；未取得真實環境證據時標記無法確認。</li>
+</ul>
+<h3>本次核對範圍</h3>
+<p>這份筆記參考第 4～7 章起點 README、遠端分支與上述完成版程式；第 8 章另提供觀察矩陣入口，不在本篇 US 實作路線範圍。<strong>未在本次重跑</strong>學員起點紅綠燈、Supabase 遷移、瀏覽器權限或綠界沙盒；清單中的操作都待補當次證據。</p>
+<h2>8. REF｜來源索引</h2>
+<p>原文中的編號對應以下來源；版本連結為當時核對快照，實作前仍需重新確認。</p>
+<h3>GitHub 版本與程式</h3>
+<ul>
+<li>20｜<a href="https://github.com/ms0223900/ziwei-ai-report/blob/909bf5b55275868415f882e647359a5760d9422d/docs/user-stories/ziwei-unit7-post-payment-delivery/README.md">U7 起點 README 與 US 入口</a>。</li>
+<li>起點與 checkpoint：<a href="https://github.com/ms0223900/ziwei-ai-report/blob/37b196b9d34f02bafb5cdc472ae04d9a0bde31a7/docs/user-stories/ziwei-unit4-ecpay-sandbox-unlock/README.md">2｜U4 起點 README</a>；<a href="https://github.com/ms0223900/ziwei-ai-report/blob/02e5053268cc3269bc8032dc4d3b35a3e1f6c902/docs/user-stories/ziwei-unit5-points-pack-unlock/README.md">3｜U5 起點 README</a>；<a href="https://github.com/ms0223900/ziwei-ai-report/blob/8174e5c39a62d67a4044ded6ae6dc04c6a57a88b/docs/user-stories/ziwei-unit6-monthly-subscription/README.md">4｜U6 起點 README</a>；<a href="./02-%E5%AD%B8%E5%93%A1Checkpoint%E9%80%9F%E6%9F%A5%E8%88%87%E5%AF%A6%E4%BD%9C%E5%85%A5%E5%8F%A3.html">學員 Checkpoint 速查與實作入口</a>。</li>
+<li>完成版對照：<a href="https://github.com/ms0223900/ziwei-ai-report/blob/5dbad73804e71dec526c5d8ed8682b06e9454c78/app/api/payments/checkout/route.test.ts">7｜U5 完成版 Checkout 測試</a>；<a href="https://github.com/ms0223900/ziwei-ai-report/blob/ebd88e28147ee98826180ea739fed1284680d054/app/api/payments/ecpay/period-webhook/route.ts">16｜U6 完成版週期通知 route</a>；<a href="https://github.com/ms0223900/ziwei-ai-report/blob/ebd88e28147ee98826180ea739fed1284680d054/lib/entitlements/resolve.ts">17｜U6 完成版權益 resolver</a>；<a href="https://github.com/ms0223900/ziwei-ai-report/blob/37b196b9d34f02bafb5cdc472ae04d9a0bde31a7/docs/user-stories/ziwei-unit4-ecpay-sandbox-unlock/US-004-%E5%BB%BA%E7%AB%8B-orders-%E9%81%B7%E7%A7%BB.md">19｜U4 起點版 US-004</a>。</li>
+</ul>
+</article></main><footer>學員離線教材包 · 外部連結需連網</footer></body></html>

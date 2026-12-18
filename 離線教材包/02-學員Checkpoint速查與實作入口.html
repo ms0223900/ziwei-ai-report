@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>學員 Checkpoint 速查與實作入口</title><style>
+:root{color-scheme:light dark;--text:#252626;--muted:#555d62;--bg:#fff;--soft:#f5f8fa;--line:#d7e0e5;--blue:#075b99;--quote:#eaf3f9;--head:#edf3f6;--code:#f0f3f4}
+@media(prefers-color-scheme:dark){:root{--text:#ebeff0;--muted:#c1c9cd;--bg:#191d20;--soft:#22292d;--line:#46545b;--blue:#9ccffc;--quote:#233743;--head:#2c383e;--code:#293237}}
+*{box-sizing:border-box}html{background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,BlinkMacSystemFont,'Noto Sans TC','Noto Sans CJK TC',sans-serif;font-size:16px;line-height:1.65}body{margin:0}header{border-bottom:1px solid var(--line);background:var(--soft)}.bar{max-width:1060px;margin:auto;padding:18px 32px;display:flex;align-items:center;justify-content:space-between;gap:16px;font-size:14px;color:var(--muted)}.brand{font-weight:700;color:var(--text);text-decoration:none}.bar a:focus-visible,a:focus-visible,.table-scroll:focus-visible{outline:3px solid var(--blue);outline-offset:3px}main{max-width:1060px;margin:auto;padding:44px 32px 80px}article{max-width:100%}h1{font-size:clamp(1.9rem,3.7vw,2.55rem);line-height:1.25;letter-spacing:-.025em;margin:0 0 26px}h2{font-size:1.45rem;line-height:1.35;margin:48px 0 14px;padding-bottom:9px;border-bottom:1px solid var(--line)}h3{font-size:1.15rem;line-height:1.4;margin:30px 0 10px}h4{font-size:1rem;margin:24px 0 8px}p,li{overflow-wrap:anywhere}p{margin:12px 0}a{color:var(--blue);text-decoration-thickness:1px;text-underline-offset:3px}a:hover{text-decoration-thickness:2px}ul,ol{padding-left:1.6em;margin:10px 0 16px}li{margin:6px 0}blockquote{margin:16px 0;padding:12px 18px;border-left:4px solid var(--blue);background:var(--quote);border-radius:0 8px 8px 0}blockquote p{margin:4px 0}code{font-family:ui-monospace,'Noto Sans Mono CJK TC',Consolas,monospace;font-size:.88em;background:var(--code);padding:.1em .3em;border-radius:4px;overflow-wrap:anywhere}pre{padding:18px;overflow-x:auto;border:1px solid var(--line);border-radius:8px;background:var(--soft);line-height:1.55}pre code{padding:0;background:none;overflow-wrap:normal;white-space:pre}.table-scroll{max-width:100%;overflow-x:auto;overscroll-behavior-inline:contain;margin:18px 0 24px;border:1px solid var(--line);border-radius:8px}table{width:100%;border-collapse:collapse;min-width:690px;text-align:left;font-size:.94rem}th,td{border-bottom:1px solid var(--line);padding:12px 14px;vertical-align:top;overflow-wrap:anywhere}th{background:var(--head);font-weight:700}tr:last-child td{border-bottom:0}th+th,td+td{border-left:1px solid var(--line)}hr{border:0;border-top:1px solid var(--line);margin:30px 0}footer{border-top:1px solid var(--line);color:var(--muted);font-size:14px;max-width:1060px;margin:auto;padding:22px 32px 42px}@media(max-width:600px){.bar{padding:16px 20px;align-items:flex-start}.bar span{white-space:nowrap}main{padding:32px 20px 60px}h2{margin-top:38px}footer{padding:20px}table{font-size:.9rem}blockquote{padding:12px 14px}}@media print{:root{color-scheme:light;--text:#111;--muted:#444;--bg:#fff;--soft:#fff;--line:#999;--blue:#075b99;--quote:#f1f6fa;--head:#edf3f6;--code:#f1f1f1}header,footer{display:none}main{padding:0;max-width:none}h1{font-size:22pt}h2{break-after:avoid;font-size:16pt}h3{break-after:avoid}p,li{orphans:3;widows:3}table{min-width:0;font-size:9pt}th,td{padding:5px}pre{white-space:pre-wrap;overflow-wrap:anywhere}.table-scroll{overflow:visible}}
+</style></head><body><header><div class="bar"><a class="brand" href="./index.html">學員離線教材包</a><span>離線閱讀版</span></div></header><main><article><h1>學員 Checkpoint 速查與實作入口</h1>
+<blockquote>
+<p>離線教材包：所有教材放在同一資料夾。GitHub、官方文件及其他外部連結需連網。</p>
+</blockquote>
+<blockquote>
+<p>用課程單元找起始版、完成版和實作入口。下表是固定的文件核對快照，不表示發布版或你的部署已驗收。公開跟做以課程當次核准的版本為準。</p>
+</blockquote>
+<h2>怎麼選版本</h2>
+<ul>
+<li>跟做先用課程指定的 <code>start</code>，完工再看 <code>done</code>；看已完成的共同起跑線用 <code>cp-01-done</code>，不是 scaffold 的 <code>cp-01-start</code>。</li>
+<li>已有自己的進度時先保存，不要用下一單元起始版蓋掉自己的分支。切換程式不會同步資料庫；遷移和實際授權要另查。</li>
+<li>課程單元 1 對 Repo unit1＋unit2；課程單元 2 對 Repo unit3；課程單元 3 沒有獨立實作。4～8 的編號才與 Repo 單元相同，9 是展示文件。</li>
+</ul>
+<h2>版本快照與實作入口</h2>
+<p>分支命名為 <code>cp-NN-start</code>／<code>cp-NN-done</code>；下表為 2026-12-03 台北時間的遠端短 SHA 快照。開始前再核對課程指定的 commit。</p>
+<div class="table-scroll" role="region" aria-label="表格，可水平捲動" tabindex="0"><table>
+<thead>
+<tr>
+<th>課程單元</th>
+<th>起始／完成 SHA</th>
+<th>前置及實作入口</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1 共用起點</td>
+<td><code>df400d3</code>／<code>9e8cb86</code></td>
+<td>起始版只有 scaffold；完成版有共同 MVP。正常 mock 報告須先配置 reports 遷移與後端授權。</td>
+</tr>
+<tr>
+<td>2 會員與資料權限</td>
+<td><code>9e8cb86</code>／<code>5af802f</code></td>
+<td>起始有 reports；跟做會員功能與 profiles 遷移。原始完成版含錄製示範頁，只作程式對照，不直接公開部署。學員公開驗收版本待指定。</td>
+</tr>
+<tr>
+<td>3 方案規格</td>
+<td><code>bb957ac</code>／<code>bb957ac</code></td>
+<td>方案卡與付款交棒；無新 migration，不換掉自己的專案。</td>
+</tr>
+<tr>
+<td>4 單次付款</td>
+<td><code>37b196b</code>／<code>47b0fd5</code></td>
+<td><a href="https://github.com/ms0223900/ziwei-ai-report/blob/37b196b9d34f02bafb5cdc472ae04d9a0bde31a7/docs/user-stories/ziwei-unit4-ecpay-sandbox-unlock/README.md">起始版 US README</a>。從 US-004 起步，orders、建單與通知功能就緒後才驗沙盒交付。</td>
+</tr>
+<tr>
+<td>5 點數</td>
+<td><code>02e5053</code>／<code>5dbad73</code></td>
+<td><a href="https://github.com/ms0223900/ziwei-ai-report/blob/02e5053/docs/user-stories/ziwei-unit5-points-pack-unlock/README.md">點數制起始版 US README</a>。依該版任務處理帳本、RPC、入帳與解鎖；不沿用單元 4 錄製工具。</td>
+</tr>
+<tr>
+<td>6 訂閱</td>
+<td><code>8174e5c</code>／<code>ebd88e2</code></td>
+<td><a href="https://github.com/ms0223900/ziwei-ai-report/blob/8174e5c39a62d67a4044ded6ae6dc04c6a57a88b/docs/user-stories/ziwei-unit6-monthly-subscription/README.md">訂閱制起始版 US README</a>。起始已提供部分 US 與遷移，從 US-008 起步；首次啟用和後續通知分開驗。</td>
+</tr>
+<tr>
+<td>7 交付與營運</td>
+<td><code>909bf5b</code>／<code>730f017</code></td>
+<td><a href="https://github.com/ms0223900/ziwei-ai-report/blob/909bf5b55275868415f882e647359a5760d9422d/docs/user-stories/ziwei-unit7-post-payment-delivery/README.md">營運起始版 US README</a>。起始已有部分通知、稽核與白名單；7-1 從 US-013／018 起步，7-2 做 US-026。</td>
+</tr>
+<tr>
+<td>8 驗測與處置</td>
+<td><code>7ef6279</code>／<code>eebf724</code></td>
+<td>觀看為主；用 <a href="./05-%E5%96%AE%E5%85%838%E8%A7%80%E5%AF%9F%E7%9F%A9%E9%99%A3%E8%88%87%E8%99%95%E7%BD%AE%E5%8D%A1.html">單元 8 觀察矩陣與處置卡（學員選讀）</a> 記所見，不把原始測試資料當操作指引。</td>
+</tr>
+<tr>
+<td>9 展示與缺口</td>
+<td><code>eebf724</code>／<code>9ca22ae</code></td>
+<td>比較三種收費方式及上線前缺口；不新增程式設定，不以示範結果當自己的實跑。</td>
+</tr>
+</tbody>
+</table></div>
+<h2>接著做</h2>
+<ul>
+<li>要配置或部署：看 <a href="./03-%E5%AD%B8%E5%93%A1%E8%A8%AD%E5%AE%9A%E5%B0%8D%E7%85%A7%E8%A1%A8%E8%88%87Vercel%E9%83%A8%E7%BD%B2%E6%AD%A5%E9%A9%9F.html">學員設定對照表與 Vercel 部署步驟</a>。</li>
+<li>要留下結果：填 <a href="./04-%E5%B0%88%E6%A1%88%E7%92%B0%E5%A2%83%E8%88%87%E9%A9%97%E6%B8%AC%E8%A8%98%E9%8C%84%E5%8D%A1.html">專案環境與驗測記錄卡（可複製）</a>，記下部署的分支、commit、服務環境；未實測一律標待驗證。</li>
+</ul>
+<p>版本依據：本頁整理的 2026-12-03 遠端分支快照；課程發布時以核准版本為準。課程 Repo 可能另含非學員操作資料：不要執行未經核准的建帳、重置、資料填充或重播工具。</p>
+</article></main><footer>學員離線教材包 · 外部連結需連網</footer></body></html>

@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>單元 9 收費模式展示與上線前缺口</title><style>
+:root{color-scheme:light dark;--text:#252626;--muted:#555d62;--bg:#fff;--soft:#f5f8fa;--line:#d7e0e5;--blue:#075b99;--quote:#eaf3f9;--head:#edf3f6;--code:#f0f3f4}
+@media(prefers-color-scheme:dark){:root{--text:#ebeff0;--muted:#c1c9cd;--bg:#191d20;--soft:#22292d;--line:#46545b;--blue:#9ccffc;--quote:#233743;--head:#2c383e;--code:#293237}}
+*{box-sizing:border-box}html{background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,BlinkMacSystemFont,'Noto Sans TC','Noto Sans CJK TC',sans-serif;font-size:16px;line-height:1.65}body{margin:0}header{border-bottom:1px solid var(--line);background:var(--soft)}.bar{max-width:1060px;margin:auto;padding:18px 32px;display:flex;align-items:center;justify-content:space-between;gap:16px;font-size:14px;color:var(--muted)}.brand{font-weight:700;color:var(--text);text-decoration:none}.bar a:focus-visible,a:focus-visible,.table-scroll:focus-visible{outline:3px solid var(--blue);outline-offset:3px}main{max-width:1060px;margin:auto;padding:44px 32px 80px}article{max-width:100%}h1{font-size:clamp(1.9rem,3.7vw,2.55rem);line-height:1.25;letter-spacing:-.025em;margin:0 0 26px}h2{font-size:1.45rem;line-height:1.35;margin:48px 0 14px;padding-bottom:9px;border-bottom:1px solid var(--line)}h3{font-size:1.15rem;line-height:1.4;margin:30px 0 10px}h4{font-size:1rem;margin:24px 0 8px}p,li{overflow-wrap:anywhere}p{margin:12px 0}a{color:var(--blue);text-decoration-thickness:1px;text-underline-offset:3px}a:hover{text-decoration-thickness:2px}ul,ol{padding-left:1.6em;margin:10px 0 16px}li{margin:6px 0}blockquote{margin:16px 0;padding:12px 18px;border-left:4px solid var(--blue);background:var(--quote);border-radius:0 8px 8px 0}blockquote p{margin:4px 0}code{font-family:ui-monospace,'Noto Sans Mono CJK TC',Consolas,monospace;font-size:.88em;background:var(--code);padding:.1em .3em;border-radius:4px;overflow-wrap:anywhere}pre{padding:18px;overflow-x:auto;border:1px solid var(--line);border-radius:8px;background:var(--soft);line-height:1.55}pre code{padding:0;background:none;overflow-wrap:normal;white-space:pre}.table-scroll{max-width:100%;overflow-x:auto;overscroll-behavior-inline:contain;margin:18px 0 24px;border:1px solid var(--line);border-radius:8px}table{width:100%;border-collapse:collapse;min-width:690px;text-align:left;font-size:.94rem}th,td{border-bottom:1px solid var(--line);padding:12px 14px;vertical-align:top;overflow-wrap:anywhere}th{background:var(--head);font-weight:700}tr:last-child td{border-bottom:0}th+th,td+td{border-left:1px solid var(--line)}hr{border:0;border-top:1px solid var(--line);margin:30px 0}footer{border-top:1px solid var(--line);color:var(--muted);font-size:14px;max-width:1060px;margin:auto;padding:22px 32px 42px}@media(max-width:600px){.bar{padding:16px 20px;align-items:flex-start}.bar span{white-space:nowrap}main{padding:32px 20px 60px}h2{margin-top:38px}footer{padding:20px}table{font-size:.9rem}blockquote{padding:12px 14px}}@media print{:root{color-scheme:light;--text:#111;--muted:#444;--bg:#fff;--soft:#fff;--line:#999;--blue:#075b99;--quote:#f1f6fa;--head:#edf3f6;--code:#f1f1f1}header,footer{display:none}main{padding:0;max-width:none}h1{font-size:22pt}h2{break-after:avoid;font-size:16pt}h3{break-after:avoid}p,li{orphans:3;widows:3}table{min-width:0;font-size:9pt}th,td{padding:5px}pre{white-space:pre-wrap;overflow-wrap:anywhere}.table-scroll{overflow:visible}}
+</style></head><body><header><div class="bar"><a class="brand" href="./index.html">學員離線教材包</a><span>離線閱讀版</span></div></header><main><article><h1>單元 9 收費模式展示與上線前缺口</h1>
+<blockquote>
+<p>離線教材包：所有教材放在同一資料夾。GitHub、官方文件及其他外部連結需連網。</p>
+</blockquote>
+<p>這份練習單供觀看示範後討論。不用操作金流或管理後台；只觀察，並區分講師示範與自己的驗測。</p>
+<h2>兩分鐘展示：看懂三種交付</h2>
+<div class="table-scroll" role="region" aria-label="表格，可水平捲動" tabindex="0"><table>
+<thead>
+<tr>
+<th>模式</th>
+<th>觀看重點</th>
+<th>可記下的證據</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>單次解鎖</td>
+<td>付款回跳後可能先顯示確認中；確認通知與履約後才解鎖。</td>
+<td>處理中與已解鎖畫面的差別、對應訂單的去識別結果。</td>
+</tr>
+<tr>
+<td>點數</td>
+<td>點數可用來解鎖單份報告；餘額不足不應放行。</td>
+<td>點數入帳或扣點的前後差異、實際報告存取結果。</td>
+</tr>
+<tr>
+<td>訂閱</td>
+<td>有效期間內能看進階內容；續期與到期取決於實際權益狀態。</td>
+<td>訂閱狀態或期末、到期後的存取結果。</td>
+</tr>
+</tbody>
+</table></div>
+<h2>上線前風險：選一件先解決</h2>
+<div class="table-scroll" role="region" aria-label="表格，可水平捲動" tabindex="0"><table>
+<thead>
+<tr>
+<th>風險</th>
+<th>討論題</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>續期通知漏收</td>
+<td>顧客付了錢卻沒延長權益，團隊如何發現、對帳、回覆？</td>
+</tr>
+<tr>
+<td>取消權益不等於停止扣款</td>
+<td>顧客在哪裡確認停約？需要補哪一句說明或哪個流程？</td>
+</tr>
+<tr>
+<td>已有訂閱卻再收到付款</td>
+<td>如果系統沒有建立第二份權益，要如何偵測與人工處理？</td>
+</tr>
+</tbody>
+</table></div>
+<h3>我的取捨</h3>
+<ul>
+<li>選這項風險：＿＿＿</li>
+<li>誰受影響／會不會收款未交付：＿＿＿</li>
+<li>還缺哪個去識別證據：＿＿＿</li>
+<li>暫時措施與何時重驗：＿＿＿</li>
+</ul>
+<p>接著用 <a href="./05-%E5%96%AE%E5%85%838%E8%A7%80%E5%AF%9F%E7%9F%A9%E9%99%A3%E8%88%87%E8%99%95%E7%BD%AE%E5%8D%A1.html">單元 8 觀察矩陣與處置卡（學員選讀）</a> 留下問題與重新驗測條件。這些是課程案例的已知限制與討論題，不是正式上線結論。<br>
+內容對照：單元 9 展示與缺口盤點，<code>cp-09-done</code>／<code>9ca22ae</code>。本頁未收錄錄製準備、測試帳號及資料操作。</p>
+</article></main><footer>學員離線教材包 · 外部連結需連網</footer></body></html>
