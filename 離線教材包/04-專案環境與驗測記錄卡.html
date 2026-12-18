@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>專案環境與驗測記錄卡（可複製）</title><style>
+:root{color-scheme:light dark;--text:#252626;--muted:#555d62;--bg:#fff;--soft:#f5f8fa;--line:#d7e0e5;--blue:#075b99;--quote:#eaf3f9;--head:#edf3f6;--code:#f0f3f4}
+@media(prefers-color-scheme:dark){:root{--text:#ebeff0;--muted:#c1c9cd;--bg:#191d20;--soft:#22292d;--line:#46545b;--blue:#9ccffc;--quote:#233743;--head:#2c383e;--code:#293237}}
+*{box-sizing:border-box}html{background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,BlinkMacSystemFont,'Noto Sans TC','Noto Sans CJK TC',sans-serif;font-size:16px;line-height:1.65}body{margin:0}header{border-bottom:1px solid var(--line);background:var(--soft)}.bar{max-width:1060px;margin:auto;padding:18px 32px;display:flex;align-items:center;justify-content:space-between;gap:16px;font-size:14px;color:var(--muted)}.brand{font-weight:700;color:var(--text);text-decoration:none}.bar a:focus-visible,a:focus-visible,.table-scroll:focus-visible{outline:3px solid var(--blue);outline-offset:3px}main{max-width:1060px;margin:auto;padding:44px 32px 80px}article{max-width:100%}h1{font-size:clamp(1.9rem,3.7vw,2.55rem);line-height:1.25;letter-spacing:-.025em;margin:0 0 26px}h2{font-size:1.45rem;line-height:1.35;margin:48px 0 14px;padding-bottom:9px;border-bottom:1px solid var(--line)}h3{font-size:1.15rem;line-height:1.4;margin:30px 0 10px}h4{font-size:1rem;margin:24px 0 8px}p,li{overflow-wrap:anywhere}p{margin:12px 0}a{color:var(--blue);text-decoration-thickness:1px;text-underline-offset:3px}a:hover{text-decoration-thickness:2px}ul,ol{padding-left:1.6em;margin:10px 0 16px}li{margin:6px 0}blockquote{margin:16px 0;padding:12px 18px;border-left:4px solid var(--blue);background:var(--quote);border-radius:0 8px 8px 0}blockquote p{margin:4px 0}code{font-family:ui-monospace,'Noto Sans Mono CJK TC',Consolas,monospace;font-size:.88em;background:var(--code);padding:.1em .3em;border-radius:4px;overflow-wrap:anywhere}pre{padding:18px;overflow-x:auto;border:1px solid var(--line);border-radius:8px;background:var(--soft);line-height:1.55}pre code{padding:0;background:none;overflow-wrap:normal;white-space:pre}.table-scroll{max-width:100%;overflow-x:auto;overscroll-behavior-inline:contain;margin:18px 0 24px;border:1px solid var(--line);border-radius:8px}table{width:100%;border-collapse:collapse;min-width:690px;text-align:left;font-size:.94rem}th,td{border-bottom:1px solid var(--line);padding:12px 14px;vertical-align:top;overflow-wrap:anywhere}th{background:var(--head);font-weight:700}tr:last-child td{border-bottom:0}th+th,td+td{border-left:1px solid var(--line)}hr{border:0;border-top:1px solid var(--line);margin:30px 0}footer{border-top:1px solid var(--line);color:var(--muted);font-size:14px;max-width:1060px;margin:auto;padding:22px 32px 42px}@media(max-width:600px){.bar{padding:16px 20px;align-items:flex-start}.bar span{white-space:nowrap}main{padding:32px 20px 60px}h2{margin-top:38px}footer{padding:20px}table{font-size:.9rem}blockquote{padding:12px 14px}}@media print{:root{color-scheme:light;--text:#111;--muted:#444;--bg:#fff;--soft:#fff;--line:#999;--blue:#075b99;--quote:#f1f6fa;--head:#edf3f6;--code:#f1f1f1}header,footer{display:none}main{padding:0;max-width:none}h1{font-size:22pt}h2{break-after:avoid;font-size:16pt}h3{break-after:avoid}p,li{orphans:3;widows:3}table{min-width:0;font-size:9pt}th,td{padding:5px}pre{white-space:pre-wrap;overflow-wrap:anywhere}.table-scroll{overflow:visible}}
+</style></head><body><header><div class="bar"><a class="brand" href="./index.html">學員離線教材包</a><span>離線閱讀版</span></div></header><main><article><h1>專案環境與驗測記錄卡（可複製）</h1>
+<blockquote>
+<p>離線教材包：所有教材放在同一資料夾。GitHub、官方文件及其他外部連結需連網。</p>
+</blockquote>
+<blockquote>
+<p>使用方式：複製一份供自己的測試環境使用，每次換版本或服務時更新。這是記錄範本，不代表環境已建立或驗測通過。填寫後的副本請預設保存在私人位置；完整網址、帳號識別與證據連結也可能需要保密。不要填入密碼、金鑰、token、cookie 或真實個資；分享前再次檢查並去識別。</p>
+</blockquote>
+<blockquote>
+<p><strong>這是課程示範的測試紀錄。</strong> 測試帳號與案例僅用於隔離環境；記錄卡、報告、截圖、log 和求助訊息都不要留存自己或他人的真實姓名、生日、電話等個人資訊。需要示範姓名時，用「測試甲」等虛構名稱；證據只記去識別摘要。若誤填真實資料，停止分享並清理可控制的副本，另確認備份或平台紀錄的保留狀況。</p>
+</blockquote>
+<h2>本次起點</h2>
+<ul>
+<li>記錄日期：＿＿＿＿＿＿</li>
+<li>課程單元／用途：＿＿＿＿＿＿</li>
+<li>本次使用：□ 自己可編輯的專案　□ 講師參考環境（僅觀看／驗測）</li>
+<li>Repo／取得來源：＿＿＿＿＿＿（填自己的 Fork 或課程原始 Repo；其他素材的分享方式另行確認）</li>
+<li>Checkpoint：＿＿＿＿＿＿　分支：＿＿＿＿＿＿　commit：＿＿＿＿＿＿</li>
+<li>記錄來源：□ 實際查看　□ 待講師確認　□ 其他：＿＿＿＿＿＿</li>
+<li>本機 Node.js／npm 版本：＿＿＿＿＿＿；本機 SHA：＿＿＿＿＿＿；實際部署 SHA：＿＿＿＿＿＿</li>
+<li>尚未保存的修改如何保留：＿＿＿＿＿＿</li>
+</ul>
+<h2>相關 Repo 文件</h2>
+<p>課程原始 Repo 是公開的 <a href="https://github.com/ms0223900/ziwei-ai-report">ziwei-ai-report</a>。以下連結是參考入口；請依自己使用的單元與分支核對內容，記錄卡中的 Repo／commit 仍應填你實際使用的版本。</p>
+<ul>
+<li><a href="./02-%E5%AD%B8%E5%93%A1Checkpoint%E9%80%9F%E6%9F%A5%E8%88%87%E5%AF%A6%E4%BD%9C%E5%85%A5%E5%8F%A3.html">學員 Checkpoint 速查與實作入口</a>：查各單元起始／完成版本與 README。分支可能更新，記錄自己實際使用的 SHA。</li>
+<li>環境變數與資料庫遷移：查看自己當前分支的 <code>.env.example</code> 與 <code>supabase/migrations/</code>；先核對單元與版本，不要盲目執行 SQL，也不要提交含真實值的 <code>.env.local</code>。</li>
+<li><a href="https://github.com/ms0223900/ziwei-ai-report/blob/37b196b9d34f02bafb5cdc472ae04d9a0bde31a7/docs/user-stories/ziwei-unit4-ecpay-sandbox-unlock/README.md">單元 4 User Stories｜固定起始版範例</a>：看本單元要做什麼及哪些成果已提供。</li>
+<li><a href="./03-%E5%AD%B8%E5%93%A1%E8%A8%AD%E5%AE%9A%E5%B0%8D%E7%85%A7%E8%A1%A8%E8%88%87Vercel%E9%83%A8%E7%BD%B2%E6%AD%A5%E9%A9%9F.html">學員設定對照表與 Vercel 部署步驟</a>：本機與部署環境的填值、遷移、版本及基本排查。</li>
+<li>單元 8 的矩陣與處置卡連結見下方「單元 8」。</li>
+</ul>
+<p>取得自己的 Repo、Fork 與切換課程起點，請參考 <a href="./01-%E5%AD%B8%E5%93%A1%E5%B0%88%E6%A1%88%E8%A8%AD%E5%AE%9A%E8%88%87%E9%A9%97%E6%B8%AC%E5%B0%8E%E8%A6%BD.html">學員專案設定與驗測導覽</a>。</p>
+<h2>環境對應</h2>
+<div class="table-scroll" role="region" aria-label="表格，可水平捲動" tabindex="0"><table>
+<thead>
+<tr>
+<th>項目</th>
+<th>記錄什麼</th>
+<th>本次結果／待確認</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>部署專案</td>
+<td>專案的可辨識名稱、連接的 Repo 與分支</td>
+<td>＿＿＿＿＿＿</td>
+</tr>
+<tr>
+<td>實際部署</td>
+<td>部署紀錄對應的 commit／時間與環境</td>
+<td>＿＿＿＿＿＿</td>
+</tr>
+<tr>
+<td>測試網站</td>
+<td>自己的公開測試網址；需保密時只記私人記錄位置</td>
+<td>＿＿＿＿＿＿</td>
+</tr>
+<tr>
+<td>Supabase</td>
+<td>自己有權使用的隔離測試專案；必要時以遮罩名稱記錄</td>
+<td>＿＿＿＿＿＿</td>
+</tr>
+<tr>
+<td>資料庫狀態</td>
+<td>剛建立／既有；記適用 migration、實際授權與後端寫入證據，不貼 SQL</td>
+<td>＿＿＿＿＿＿</td>
+</tr>
+<tr>
+<td>Auth</td>
+<td>是否開 email 確認、Site URL／回跳是否為自己的測試站、profile 是否建立；不記完整敏感網址</td>
+<td>＿＿＿＿＿＿</td>
+</tr>
+<tr>
+<td>金流</td>
+<td>不適用／沙盒；記錄設定是否對應，不記金鑰或帳密</td>
+<td>＿＿＿＿＿＿</td>
+</tr>
+<tr>
+<td>通知入口</td>
+<td>自己測試環境所用的網址或 Tunnel 是否一致；敏感內容留私人記錄</td>
+<td>＿＿＿＿＿＿</td>
+</tr>
+</tbody>
+</table></div>
+<p>環境一致性：□ 已核對網站、資料庫與金流屬於同一套測試環境　□ 不適用　□ 待確認<br>
+設定變更後的部署與生效狀態：＿＿＿＿＿＿</p>
+<h2>驗測結果</h2>
+<p>先寫預期，再執行並記實際結果。狀態只選「通過／未通過／待驗證／不適用」。每項證據標來源：自己的本機／部署實跑、沙盒實際送達、模擬或固定測試資料、只看講師示範。模擬或觀看不算通過沙盒送達驗收；訂閱首次及後續期別請分開記。</p>
+<div class="table-scroll" role="region" aria-label="表格，可水平捲動" tabindex="0"><table>
+<thead>
+<tr>
+<th>項目</th>
+<th>預期</th>
+<th>實際結果與去識別證據位置</th>
+<th>狀態</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>無痕訪客：輸入、操作、核心結果</td>
+<td>＿＿＿＿＿＿</td>
+<td>＿＿＿＿＿＿</td>
+<td>＿＿＿＿＿＿</td>
+</tr>
+<tr>
+<td>註冊與登入（依單元需要）</td>
+<td>＿＿＿＿＿＿</td>
+<td>＿＿＿＿＿＿</td>
+<td>＿＿＿＿＿＿</td>
+</tr>
+<tr>
+<td>重整與登出（依單元需要）</td>
+<td>＿＿＿＿＿＿</td>
+<td>＿＿＿＿＿＿</td>
+<td>＿＿＿＿＿＿</td>
+</tr>
+<tr>
+<td>付款通知與訂單（適用時）</td>
+<td>＿＿＿＿＿＿</td>
+<td>＿＿＿＿＿＿</td>
+<td>＿＿＿＿＿＿</td>
+</tr>
+<tr>
+<td>對應權益／交付（適用時）</td>
+<td>＿＿＿＿＿＿</td>
+<td>＿＿＿＿＿＿</td>
+<td>＿＿＿＿＿＿</td>
+</tr>
+<tr>
+<td>其他單元案例</td>
+<td>＿＿＿＿＿＿</td>
+<td>＿＿＿＿＿＿</td>
+<td>＿＿＿＿＿＿</td>
+</tr>
+</tbody>
+</table></div>
+<p>注意：公開頁核心流程通過，不代表登入、權限與付款都通過；付款回跳也不等於通知已驗證或權益已交付。</p>
+<h2>單元 8（選擇性）</h2>
+<ul>
+<li>要觀看／驗測的模式及案例：＿＿＿＿＿＿</li>
+<li>使用的矩陣版本：＿＿＿＿＿＿　案例列：＿＿＿＿＿＿</li>
+<li>實際結果與證據位置：＿＿＿＿＿＿　狀態：＿＿＿＿＿＿</li>
+<li>若未通過，對應處置卡與下一步：＿＿＿＿＿＿</li>
+</ul>
+<p>用 <a href="./05-%E5%96%AE%E5%85%838%E8%A7%80%E5%AF%9F%E7%9F%A9%E9%99%A3%E8%88%87%E8%99%95%E7%BD%AE%E5%8D%A1.html">單元 8 觀察矩陣與處置卡（學員選讀）</a> 記下所見；這是選讀觀察版，不需要執行任何舊版測試腳本。沒有自己的實測證據就記「待驗證」。<br>
+<strong>Reset 資料影響參考：</strong> 課程示範 reset 在 <code>cp-08-start</code>／<code>7ef6279</code> 會清除 A～D 的既有訂單、報告等資料並重建部分測試資料；符合固定測試交易編號的其他帳號訂單也可能受影響。觀察版不要求執行；若課程另提供核准的操作，請先閱讀 <a href="./03-%E5%AD%B8%E5%93%A1%E8%A8%AD%E5%AE%9A%E5%B0%8D%E7%85%A7%E8%A1%A8%E8%88%87Vercel%E9%83%A8%E7%BD%B2%E6%AD%A5%E9%A9%9F.html">學員設定對照表與 Vercel 部署步驟</a> 的「課程示範 Reset」，核對實際版本、受影響資料及備份／還原方式。</p>
+<h2>執行會修改資料的步驟前</h2>
+<ul>
+<li>[ ] 確認是自己有權操作的隔離測試專案，不是正式環境。</li>
+<li>[ ] 已辨認實際操作目標、會受影響的資料及預期變更；不知道就先停止。</li>
+<li>[ ] 已確認備份與還原方式，以及該步驟的前置條件。</li>
+<li>[ ] 已確認使用課程核准的學員步驟與適用版本；未經核准或影響範圍不明的操作不執行。</li>
+</ul>
+<h2>求助紀錄</h2>
+<ul>
+<li>目前單元、版本及發生在哪個環境：＿＿＿＿＿＿</li>
+<li>預期：＿＿＿＿＿＿</li>
+<li>實際結果與去識別錯誤：＿＿＿＿＿＿</li>
+<li>已做過的檢查：＿＿＿＿＿＿</li>
+<li>下一步／待確認事項：＿＿＿＿＿＿</li>
+</ul>
+<p>分享前再檢查：未包含帳密、金鑰、token、cookie、完整敏感網址、正式環境資訊或個資。</p>
+</article></main><footer>學員離線教材包 · 外部連結需連網</footer></body></html>

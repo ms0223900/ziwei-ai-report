@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>學員設定對照表與 Vercel 部署步驟</title><style>
+:root{color-scheme:light dark;--text:#252626;--muted:#555d62;--bg:#fff;--soft:#f5f8fa;--line:#d7e0e5;--blue:#075b99;--quote:#eaf3f9;--head:#edf3f6;--code:#f0f3f4}
+@media(prefers-color-scheme:dark){:root{--text:#ebeff0;--muted:#c1c9cd;--bg:#191d20;--soft:#22292d;--line:#46545b;--blue:#9ccffc;--quote:#233743;--head:#2c383e;--code:#293237}}
+*{box-sizing:border-box}html{background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,BlinkMacSystemFont,'Noto Sans TC','Noto Sans CJK TC',sans-serif;font-size:16px;line-height:1.65}body{margin:0}header{border-bottom:1px solid var(--line);background:var(--soft)}.bar{max-width:1060px;margin:auto;padding:18px 32px;display:flex;align-items:center;justify-content:space-between;gap:16px;font-size:14px;color:var(--muted)}.brand{font-weight:700;color:var(--text);text-decoration:none}.bar a:focus-visible,a:focus-visible,.table-scroll:focus-visible{outline:3px solid var(--blue);outline-offset:3px}main{max-width:1060px;margin:auto;padding:44px 32px 80px}article{max-width:100%}h1{font-size:clamp(1.9rem,3.7vw,2.55rem);line-height:1.25;letter-spacing:-.025em;margin:0 0 26px}h2{font-size:1.45rem;line-height:1.35;margin:48px 0 14px;padding-bottom:9px;border-bottom:1px solid var(--line)}h3{font-size:1.15rem;line-height:1.4;margin:30px 0 10px}h4{font-size:1rem;margin:24px 0 8px}p,li{overflow-wrap:anywhere}p{margin:12px 0}a{color:var(--blue);text-decoration-thickness:1px;text-underline-offset:3px}a:hover{text-decoration-thickness:2px}ul,ol{padding-left:1.6em;margin:10px 0 16px}li{margin:6px 0}blockquote{margin:16px 0;padding:12px 18px;border-left:4px solid var(--blue);background:var(--quote);border-radius:0 8px 8px 0}blockquote p{margin:4px 0}code{font-family:ui-monospace,'Noto Sans Mono CJK TC',Consolas,monospace;font-size:.88em;background:var(--code);padding:.1em .3em;border-radius:4px;overflow-wrap:anywhere}pre{padding:18px;overflow-x:auto;border:1px solid var(--line);border-radius:8px;background:var(--soft);line-height:1.55}pre code{padding:0;background:none;overflow-wrap:normal;white-space:pre}.table-scroll{max-width:100%;overflow-x:auto;overscroll-behavior-inline:contain;margin:18px 0 24px;border:1px solid var(--line);border-radius:8px}table{width:100%;border-collapse:collapse;min-width:690px;text-align:left;font-size:.94rem}th,td{border-bottom:1px solid var(--line);padding:12px 14px;vertical-align:top;overflow-wrap:anywhere}th{background:var(--head);font-weight:700}tr:last-child td{border-bottom:0}th+th,td+td{border-left:1px solid var(--line)}hr{border:0;border-top:1px solid var(--line);margin:30px 0}footer{border-top:1px solid var(--line);color:var(--muted);font-size:14px;max-width:1060px;margin:auto;padding:22px 32px 42px}@media(max-width:600px){.bar{padding:16px 20px;align-items:flex-start}.bar span{white-space:nowrap}main{padding:32px 20px 60px}h2{margin-top:38px}footer{padding:20px}table{font-size:.9rem}blockquote{padding:12px 14px}}@media print{:root{color-scheme:light;--text:#111;--muted:#444;--bg:#fff;--soft:#fff;--line:#999;--blue:#075b99;--quote:#f1f6fa;--head:#edf3f6;--code:#f1f1f1}header,footer{display:none}main{padding:0;max-width:none}h1{font-size:22pt}h2{break-after:avoid;font-size:16pt}h3{break-after:avoid}p,li{orphans:3;widows:3}table{min-width:0;font-size:9pt}th,td{padding:5px}pre{white-space:pre-wrap;overflow-wrap:anywhere}.table-scroll{overflow:visible}}
+</style></head><body><header><div class="bar"><a class="brand" href="./index.html">學員離線教材包</a><span>離線閱讀版</span></div></header><main><article><h1>學員設定對照表與 Vercel 部署步驟</h1>
+<blockquote>
+<p>離線教材包：所有教材放在同一資料夾。GitHub、官方文件及其他外部連結需連網。</p>
+</blockquote>
+<blockquote>
+<p>這份補充講義適用於課程主案例 <code>ziwei-ai-report</code> 的學員測試環境。它不是正式金流上線指南。版本與設定已對照下方來源；從乾淨 Supabase 到 Vercel／綠界沙盒的完整流程仍待實測。看到「待驗證」就不要勾通過。</p>
+</blockquote>
+<blockquote>
+<p><strong>課程示範環境與資料：</strong> 課程的固定測試帳號和案例僅用於示範；在自己有權操作的隔離測試專案使用，勿連到正式資料或正式環境。測試會員、profile、報告與驗收資料只填虛構值（例如姓名「測試甲」），切勿輸入或留存自己或他人的真實姓名、生日、電話、地址等個人資訊。帳號名稱不等於完整帳密；若完整登入資訊公開，能連到測試站的人可能登入示範帳號，因此不應存放真實資料。若服務註冊或驗信必須使用自己的信箱，只在服務必要欄位使用，不放進示範報告、截圖或分享紀錄。</p>
+</blockquote>
+<p>測試完成及分享前，檢查資料庫、帳號資料、報告、截圖、log 和求助內容是否含真實個資；若誤填，停止分享並依權限與平台方式清理，另確認備份或平台紀錄的保留狀況。密碼、金鑰、token 和 cookie 不要貼入筆記或求助內容。</p>
+<h2>先選一條路</h2>
+<p>先用 <a href="./02-%E5%AD%B8%E5%93%A1Checkpoint%E9%80%9F%E6%9F%A5%E8%88%87%E5%AF%A6%E4%BD%9C%E5%85%A5%E5%8F%A3.html">學員 Checkpoint 速查與實作入口</a> 找單元、分支與 US README；本頁負責設定和部署，不取代實作任務。</p>
+<ul>
+<li><strong>只觀看或已經有自己的可用環境：</strong> 先看 <a href="./01-%E5%AD%B8%E5%93%A1%E5%B0%88%E6%A1%88%E8%A8%AD%E5%AE%9A%E8%88%87%E9%A9%97%E6%B8%AC%E5%B0%8E%E8%A6%BD.html">學員專案設定與驗測導覽</a>，從你要做的課程單元查設定，不必另建整套服務。</li>
+<li><strong>第一次自己部署：</strong> 在導覽完成 Fork／Clone；自己的工作分支用指定 checkpoint 起步。單元 1 要看已完成的共同 MVP 用 <code>cp-01-done</code>，不是只有 scaffold 的 <code>cp-01-start</code>。要一路實作，依課程指定的 <code>start</code> 和已提供的成果來做；只想對照成果才用 <code>done</code>，切分支前保存自己的改動。</li>
+<li>用 <a href="./04-%E5%B0%88%E6%A1%88%E7%92%B0%E5%A2%83%E8%88%87%E9%A9%97%E6%B8%AC%E8%A8%98%E9%8C%84%E5%8D%A1.html">專案環境與驗測記錄卡（可複製）</a> 記錄分支、commit、部署網址、Supabase 專案和當次結果。先分清楚自己與講師的環境。</li>
+</ul>
+<h2>1｜設定對照表</h2>
+<p><strong>本機填在專案根目錄 <strong><strong><code>.env.local</code></strong></strong>；Vercel 填在自己的測試專案 → Settings → Environment Variables。</strong> <code>.env.example</code> 是欄位範本，不是每項都要填。<code>NEXT_PUBLIC_</code> 會提供給瀏覽器，不放任何伺服器金鑰；其餘表列的後端設定也不要貼到程式碼、對話、截圖或 GitHub。修改後，本機重啟；Vercel 重新部署對應環境，再驗證新部署，不只看設定畫面。下表的「必填」是指<strong>要驗該功能時</strong>，不是每單元都要填全部變數。</p>
+<div class="table-scroll" role="region" aria-label="表格，可水平捲動" tabindex="0"><table>
+<thead>
+<tr>
+<th>單元／版本</th>
+<th>設定與來源</th>
+<th>對照檔案／成功時看什麼</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1 起點／後續沿用</td>
+<td><code>AI_PROVIDER=mock</code>、<code>MOCK_AI_MODE=valid</code> 用於課內預設生成；它們是伺服器設定。課程 mock 不需 OpenRouter 金鑰；<code>OPENROUTER_*</code> 先留空。<code>NEXT_PUBLIC_COMMERCIAL_PREVIEW</code> 是可公開的示範旗標，不是會員權限；<code>cp-01-done</code> 的 <code>.env.production</code> 與本機範例預設不同。</td>
+<td><code>.env.example</code>、<code>.env.production</code>、<code>lib/generation/provider.ts</code>；以測試輸入驗證報告結果能顯示。<strong>不需 AI 金鑰，但正常報告仍需要 Supabase。</strong> <code>cp-01-done</code> 會先寫入 <code>reports</code>，成功後才顯示報告。先完成下一列的資料庫前置。</td>
+</tr>
+<tr>
+<td>1–2 報告資料與會員／對照 <code>cp-01-done</code>、<code>cp-02-done</code></td>
+<td><strong>正常報告必填</strong>：從自己的隔離 Supabase 專案填 <code>NEXT_PUBLIC_SUPABASE_URL</code>（Project URL）及僅限後端的 <code>SUPABASE_SERVICE_ROLE_KEY</code>。<strong>會員再加</strong>：同一專案的 <code>NEXT_PUBLIC_SUPABASE_ANON_KEY</code>（可公開的瀏覽器配置，用於 Auth）。在 Connect 找 Project URL，在 Settings → API Keys 取本版對應的 legacy <code>anon</code>／<code>service_role</code>。不要交換；若只提供新版金鑰，先請講師確認相容設定，不自行改環境變數名稱。</td>
+<td><code>lib/supabase/env.ts</code>、<code>lib/supabase/public-env.ts</code>（後者在會員功能版本核對）。確認報告寫到正確測試專案；會員版另用自建測試帳號驗註冊、登入、重整及登出。權限應按使用者身分生效，不以後台能讀資料當驗收。</td>
+</tr>
+<tr>
+<td>2–3 示範邊界</td>
+<td><code>MEMBERSHIP_GRANT_ENABLED</code>／<code>MEMBERSHIP_GRANT_SECRET</code> 屬受控開通示範設定。一般學員部署維持關閉／不填密鑰；不是正式付款，也不是註冊必填。單元 3 無新程式設定，不因它換另一套服務。</td>
+<td>以當前分支 <code>.env.example</code> 和 Checkpoint 表為準；在學員版只驗正常註冊／登入與權限，不開講師示範功能。</td>
+</tr>
+<tr>
+<td>4 單次付款／<code>cp-04-start</code> 跟做、<code>cp-04-done</code> 對照</td>
+<td>從課程允許使用的綠界沙盒取得 <code>ECPAY_MERCHANT_ID</code>、<code>ECPAY_HASH_KEY</code>、<code>ECPAY_HASH_IV</code>。僅填伺服器；Checkout 使用沙盒版本。<code>APP_BASE_URL</code> 填<strong>自己的</strong>公開測試網站 origin（如 <code>https://你的測試網域</code>，不加路徑）；<code>ECPAY_RETURN_URL</code> 是綠界對伺服器的通知入口，跟瀏覽器回跳不同。對照完成版時，<code>ECPAY_CLIENT_BACK_URL</code> 可覆寫瀏覽器回跳；若不需覆寫，先用程式由 <code>APP_BASE_URL</code> 組出的預設。<code>ECPAY_QUERY_URL</code> 是留位，不是本單元必填。</td>
+<td><code>.env.example</code>、完成版 <code>lib/payments/checkout-env.ts</code>；<code>start</code> 的設定欄位與提供品不等於功能完成。單元 4 先完成 orders 遷移（US-004）、建單（US-010～011）及 Webhook（US-012～013，含通知可達性設定）；再按課程驗同一筆沙盒通知、訂單與權益。回跳頁、模擬付款或單一成功回應都不能當履約證據。錄影專用的 Webhook 不可達開關與 reset 不納入學員設定。</td>
+</tr>
+<tr>
+<td>5 點數制／<code>cp-05-start</code>、<code>cp-05-done</code></td>
+<td>沿用自己網站與沙盒的付款設定，按所用 checkpoint 核對現有變數；不要把單元 4 錄影開關沿用。這階段重點是點數帳本、解鎖與 RPC 遷移。</td>
+<td><code>lib/payments/plans.ts</code>（方案程式的對照位置）、<code>supabase/migrations/</code>；驗點數包付款後的點數入帳，以及實際解鎖結果。</td>
+</tr>
+<tr>
+<td>6 月繳訂閱／<code>cp-06-start</code>、<code>cp-06-done</code></td>
+<td>訂閱除了首次付款通知，也有定期通知。<code>ECPAY_PERIOD_RETURN_URL</code> 為伺服器設定；使用自己的 <code>APP_BASE_URL</code> 時程式可推導定期通知網址（<code>/api/payments/ecpay/period-webhook</code>），只有要用不同通知網址才填覆寫。<code>cp-06-start</code> 已有欄位，但定期通知路由要完成實作後才可驗，請對照 <code>cp-06-done</code>。先確認網址屬同一套隔離測試環境。</td>
+<td><code>.env.example</code>、<code>lib/payments/checkout-env.ts</code>；區分首次啟用與後續期別，分別核對事件與權益期間。若只看講師結果，記「待驗證」，不標自己已跑過續期。</td>
+</tr>
+<tr>
+<td>7 營運管理／<code>cp-07-start</code> 有白名單、<code>cp-07-done</code> 對照管理頁</td>
+<td><code>ADMIN_USER_IDS</code> 僅伺服器使用，填<strong>自己的隔離 Supabase Auth 使用者 UUID</strong>，多位以逗號分隔；空白＝無管理者。不加 <code>NEXT_PUBLIC_</code>；改後重啟或 Redeploy。<code>cp-07-done</code> 的瀏覽器回跳改由程式組出訂單連結；<code>ECPAY_CLIENT_BACK_URL</code> 僅在未設 <code>APP_BASE_URL</code> 時以 origin 備援，不再整段覆寫。</td>
+<td><code>lib/admin/is-admin.ts</code>、<code>app/admin/orders/page.tsx</code>、<code>next.config.mjs</code>（完成版有 <code>authInterrupts</code>）。管理頁就緒後分別用自己的白名單帳號與一般帳號驗：管理者可查詢測試資料，一般帳號應沒有管理權限。</td>
+</tr>
+<tr>
+<td>8–9 驗測與展示</td>
+<td>單元 8 不新增環境變數或 migration；沿用既有隔離設定。單元 8 以看示範與讀驗測結果為主；單元 9 以展示與缺口盤點為主。</td>
+<td>學員觀察矩陣與處置卡可用來讀或填；不執行未經核准的建帳、資料填充、重置或重播腳本。缺自己的實測就標「待驗證」。</td>
+</tr>
+</tbody>
+</table></div>
+<h2>2｜用自己的 Repo 部署一套測試網站</h2>
+<ol>
+<li><strong>從自己的工作分支開始。</strong>
+<ul>
+<li>核對分支及 commit，查看 <code>package.json</code>、lockfile、<code>vercel.json</code>。<code>cp-04-start</code> 可先以 Node.js 24.x 為安裝候選；其他版本核對各自 lockfile，記下 Node／npm 版本。</li>
+<li>把 <code>.env.example</code> 複製為 <code>.env.local</code>（已有就不覆蓋）。</li>
+<li>可先執行 <code>npm ci</code>、<code>npm run dev</code> 查看頁面能否開啟；<strong>還不要驗正常報告</strong>，先完成下一步的 Supabase。</li>
+</ul>
+</li>
+<li><strong>建隔離（獨立） Supabase，先確認版本再處理 migration。</strong>
+<ul>
+<li><strong>確認環境與版本：</strong> 確認專案不是講師或正式環境。從你實際部署的 checkpoint 打開 <code>supabase/migrations/</code>，以 <a href="./02-%E5%AD%B8%E5%93%A1Checkpoint%E9%80%9F%E6%9F%A5%E8%88%87%E5%AF%A6%E4%BD%9C%E5%85%A5%E5%8F%A3.html">學員 Checkpoint 速查與實作入口</a>、本頁遷移速查與該分支實際存在的 SQL 為準。</li>
+<li><strong>依順序套用：</strong> 空專案從最早的 <code>create_reports</code> 依日期順序處理到當前功能所需（會員 <code>create_profiles</code>，付款 <code>create_orders</code>，點數及訂閱各有表和 RPC，單元 7 加通知和管理紀錄）；只套用分支中適用、已確認的 migration，不跑 fixture 或 reset。若使用 Dashboard SQL Editor，每支先確認目標專案與順序、各自記錄結果；已有資料或歷史不清楚時先停下核對，不整包重跑。</li>
+<li><strong>確認資料庫權限：</strong> 確認目標資料庫的表、RLS 與 <code>service_role</code> 實際授權；舊版 migration 已套用並不會因 Git 更新自動補 grant。授權不足時請講師對照該版最小授權，不改給 <code>anon</code>／<code>authenticated</code> 或停用 RLS。</li>
+<li><strong>準備會員驗證：</strong> 先有 <code>profiles</code> 遷移再註冊會員，因為註冊時會建立 profile。若隔離專案啟用 email 確認，用自己的 Supabase Auth → URL Configuration 核對 Site URL／允許的回跳網址。</li>
+<li><strong>驗收信與登入：</strong> 單元 2 對照版註冊沒有指定 <code>emailRedirectTo</code>；沒有 session 時會先回登入頁，不代表失敗或已收到信。實際收到並完成驗證後，再登入；收信、回跳與 session 都要另驗。不要照抄講師網址或假定有 callback。</li>
+</ul>
+</li>
+<li><strong>先跑本機，再部署自己的測試網站。</strong>
+<ul>
+<li><strong>本機驗證：</strong> 填妥 <code>.env.local</code> 並重啟；用虛構資料取得正常 mock 報告，核對確實寫入你的隔離 Supabase，再跑 <code>npm run build</code>。</li>
+<li><strong>匯入自己的 Fork：</strong> 把自己的工作分支推到自己的 Fork；新建 Vercel 測試專案並匯入該 Fork。匯入不代表會用你的分支，預設可能是 <code>main</code>。</li>
+<li><strong>選擇部署分支與網址：</strong> 若使用專用測試專案的 Production 網址，至 Settings → Environments → Production → Branch Tracking 指定自己的工作分支，再以該分支觸發部署；使用 Preview 則從該分支的部署紀錄找網址，不能用 Production 別名代替。此處 Production 只是部署類型，仍限隔離測試資料與沙盒。</li>
+<li><strong>核對建置設定：</strong> 確認 Root 是含 <code>package.json</code> 的目錄、Framework 是 Next.js，Node 版本和本機相容。依分支 <code>vercel.json</code>，<code>cp-04-start</code> 是 <code>next build --webpack</code>、輸出 <code>.next</code>，不要用 Dashboard 蓋掉它。</li>
+<li><strong>設定部署環境：</strong> 只填對應環境的變數；若還沒有目標網址，先部署核心版，再用自己的測試網址填 <code>APP_BASE_URL</code> 並 Redeploy。</li>
+</ul>
+</li>
+<li><strong>核對部署與外部服務。</strong>
+<ul>
+<li>部署完成後確認 Vercel 顯示的 Repo、分支及 commit 與記錄相符。</li>
+<li>要收綠界沙盒通知，使用該單元指定、金流服務可連到的測試入口；<code>localhost</code> 或要求登入的 Preview 不能假定可用。</li>
+<li>不以取消既有正式環境的安全控制來測試；沒有合適入口時先停在本機或觀看路徑。</li>
+</ul>
+</li>
+<li><strong>分開驗收，回填記錄卡。</strong>
+<ul>
+<li><strong>按功能驗證：</strong> 先用無痕視窗驗「輸入、操作、結果」，再按單元驗會員（註冊建立 profile、重整、登出；用兩個自己的測試帳號確認只能存取各自資料）、沙盒通知與訂單、對應權益，最後用管理者與一般帳號確認管理頁權限。</li>
+<li><strong>分開記錄證據：</strong> 把「沙盒實際送達」「模擬或固定測試資料」「只看示範」分開記；單次、點數及續期各自驗證，未跑不借用其他版本的結果。</li>
+<li><strong>排查失敗：</strong> 部署失敗先看 Build Log；如果只在部署後出錯，先比對部署 commit、環境變數範圍、服務是否都指向同一套測試環境、遷移和權限。只記去識別的第一個錯誤與證據位置，別貼任何設定值。</li>
+</ul>
+</li>
+</ol>
+<h3>遷移速查：起始版已有什麼，驗收前還要核對什麼</h3>
+<p>下表列的是課程途中資料庫有何變化，不是把完成版 SQL 一次套到所有起始版的清單。SQL 檔與授權以你使用的分支實檔為準。</p>
+<div class="table-scroll" role="region" aria-label="表格，可水平捲動" tabindex="0"><table>
+<thead>
+<tr>
+<th>單元／起點</th>
+<th>起始版已有</th>
+<th>要驗收的新前置</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>單元 1 <code>cp-01-start</code> → <code>cp-01-done</code></td>
+<td>起始 scaffold 沒有 migration</td>
+<td>完成版正常報告需要 <code>20260905000000_create_reports.sql</code> 與實際後端寫入權限。</td>
+</tr>
+<tr>
+<td>單元 2 <code>cp-02-start</code></td>
+<td>reports</td>
+<td>會員完成版新增 <code>20260913000000_create_profiles.sql</code>；有 trigger，再建測試會員。原始 <code>cp-02-done</code> 含錄製用示範頁，只作程式對照；公開跟做須先確認不含錄製示範的學生版本，不直接部署原樣。</td>
+</tr>
+<tr>
+<td>單元 3</td>
+<td>沿用會員資料與權限</td>
+<td>無新 migration；用當前版本確認自己資料庫的狀態。</td>
+</tr>
+<tr>
+<td>單元 4 <code>cp-04-start</code></td>
+<td>reports、profiles</td>
+<td><code>20260918000000_create_orders.sql</code> 由 US-004 交付，完成後才驗建單與付款，不把它當起始版漏檔。</td>
+</tr>
+<tr>
+<td>單元 5 <code>cp-05-start</code></td>
+<td>reports、profiles、orders</td>
+<td>核對當前實作是否已具備 <code>20260921000000_point_ledger_and_unlocks.sql</code> 與 <code>20260921000001_points_rpc.sql</code>，再驗點數與解鎖。</td>
+</tr>
+<tr>
+<td>單元 6 <code>cp-06-start</code></td>
+<td>上述、訂閱表與 RPC 已提供</td>
+<td>核對 <code>20260925000000_subscriptions.sql</code> 與 <code>20260925000001_subscriptions_rpc.sql</code>，並等定期通知實作完成再驗續期。</td>
+</tr>
+<tr>
+<td>單元 7 <code>cp-07-start</code></td>
+<td>上述、通知及管理紀錄遷移已提供</td>
+<td>核對 <code>20260928000000_notifications_admin_actions.sql</code> 與實際權限，再驗管理頁。</td>
+</tr>
+<tr>
+<td>單元 8–9</td>
+<td>沿用單元 7 所需資料庫</td>
+<td>無新 migration；單元 8 以觀看為主，不從選讀材料啟動重置或重播流程。</td>
+</tr>
+</tbody>
+</table></div>
+<h3>課程示範 Reset｜資料影響與使用前確認</h3>
+<p>以下說明對照 <code>cp-08-start</code> 快照 <code>7ef6279</code> 的 <code>scripts/subscription-checkpoint/reset-checkpoint.sql</code>。這是閱讀程式碼所得的影響說明，不是執行指引；該腳本在學員環境仍待實測。其他分支或 commit 可能不同，請核對實際版本。本頁與單元 8 觀察版不要求執行 reset。</p>
+<ul>
+<li><strong>用途：</strong> 將課程示範帳號 A～D 還原成預設測試狀態，方便重複觀察訂閱及權益案例；這是資料庫操作，不是畫面重整。</li>
+<li><strong>四個帳號的資料：</strong> 腳本會刪除 A～D 的訂閱事件、訂閱、報告解鎖、點數交易、訂單與報告，更新 profile，並重建部分測試訂單、訂閱和報告。自己先前用這些帳號產生、想保留的練習資料也可能被清除，不只影響上次由腳本建立的資料。</li>
+<li><strong>可能涉及其他帳號的訂單：</strong> 訂單刪除條件除了 A～D 的固定 UUID，還包含三個固定測試交易編號 <code>TESTSUBA0001</code>、<code>TESTSUBB0001</code>、<code>TESTSUBC0001</code>。如果其他帳號的訂單使用其中一個編號，也會符合刪除條件；若有外鍵參照，操作也可能失敗。不要假設只會影響四個帳號。</li>
+<li><strong>使用前：</strong> 僅在自己有權操作、與正式環境隔離的測試專案及虛構資料中使用；先確認課程是否核准該版本、目標專案、實際受影響資料與備份／還原方式，並檢查上述三個交易編號是否被其他帳號使用。範圍不明或發現衝突時先停止，請講師協助確認。</li>
+<li><strong>金流邊界：</strong> 腳本重建的是資料庫測試資料，不代表實際付款，也不會自動取消金流合約。</li>
+</ul>
+<p><a href="https://github.com/ms0223900/ziwei-ai-report/blob/7ef6279a5713f8ec64eba6cc8b4f8050d60830bb/scripts/subscription-checkpoint/reset-checkpoint.sql">固定版本原始碼（閱讀參考，非執行指引）</a></p>
+<h2>3｜交付前檢核</h2>
+<ul>
+<li>[ ] 在乾淨環境、以記錄的 commit 跑過本機安裝與公開測試部署，並填記錄卡。</li>
+<li>[ ] 固定 commit 後，留下 Node／npm、去識別的 Build Log、部署範圍、遷移與實際後端授權、會員驗證、沙盒通知與權益的證據；沒有環境、未執行或無證據就標「待驗證」。首次發布只承諾已驗過的路線。</li>
+<li>[ ] 用學員身分開啟導覽、記錄卡及本頁；確認分享／下載方式，以及離線副本是否保留必要內容。</li>
+</ul>
+<h2>參考資料</h2>
+<ul>
+<li><a href="https://github.com/ms0223900/ziwei-ai-report/blob/9e8cb86bfa2609f352cc6902202f7e88a6cffb9c/app/api/reports/route.ts">單元 1 報告程式</a>、<a href="https://github.com/ms0223900/ziwei-ai-report/blob/5af802fa67c474acd157a103d2578c889b6a1397/components/auth/AuthForm.tsx">單元 2 註冊表單</a>、<a href="https://github.com/ms0223900/ziwei-ai-report/blob/37b196b9d34f02bafb5cdc472ae04d9a0bde31a7/docs/user-stories/ziwei-unit4-ecpay-sandbox-unlock/README.md">單元 4 起始版實作 README</a>。</li>
+<li>官方介面參考：<a href="https://supabase.com/docs/guides/getting-started/api-keys">Supabase API Keys</a>、<a href="https://supabase.com/docs/guides/auth/redirect-urls">Auth Redirect URLs</a>、<a href="https://vercel.com/docs/git#production-branch">Vercel Git 分支追蹤</a>。</li>
+<li><a href="https://github.com/ms0223900/ziwei-ai-report/blob/37b196b9d34f02bafb5cdc472ae04d9a0bde31a7/.env.example">單元 4 設定範例</a>、<a href="https://github.com/ms0223900/ziwei-ai-report/blob/37b196b9d34f02bafb5cdc472ae04d9a0bde31a7/vercel.json">Vercel 設定</a>、單元 4 的 checkout 設定以本頁對照與課程核准的學員版本為準。</li>
+<li><a href="https://github.com/ms0223900/ziwei-ai-report/blob/8174e5c39a62d67a4044ded6ae6dc04c6a57a88b/.env.example">單元 6 設定範例</a>、<a href="https://github.com/ms0223900/ziwei-ai-report/blob/909bf5b55275868415f882e647359a5760d9422d/.env.example">單元 7 設定範例</a>、<a href="https://github.com/ms0223900/ziwei-ai-report/blob/730f017cfd7ee6a0a7fb93d5ea36c9fcee2e91ef/lib/payments/checkout-env.ts">單元 7 完成版 checkout 設定</a>、<a href="https://github.com/ms0223900/ziwei-ai-report/blob/730f017cfd7ee6a0a7fb93d5ea36c9fcee2e91ef/lib/admin/is-admin.ts">單元 7 管理白名單</a>。</li>
+</ul>
+<p><strong>版本說明：</strong> 參考連結有固定 commit，也有可能更新的分支；實作時以你實際使用的分支與 commit 為準。設定檔已核對不表示實機已驗收。</p>
+</article></main><footer>學員離線教材包 · 外部連結需連網</footer></body></html>
